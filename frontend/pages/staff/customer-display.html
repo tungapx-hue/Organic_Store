@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Màn hình Khách hàng | MINI MART</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+    <style>
+        body { font-family: 'Manrope', sans-serif; background-color: #f8f9fa; }
+        .primary-gradient { background: linear-gradient(135deg, #28a745 0%, #006e25 100%); }
+        
+        /* Thanh cuộn siêu mảnh cho cả 2 bên */
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #28a745; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+
+        .scan-line {
+            width: 100%; height: 2px; background: rgba(40, 167, 69, 0.5);
+            position: absolute; top: 0; left: 0;
+            box-shadow: 0 0 15px 2px rgba(40, 167, 69, 0.8);
+            animation: scanning 2s infinite linear;
+        }
+        @keyframes scanning { 0% { top: 0; } 100% { top: 100%; } }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+    <header class="primary-gradient p-5 text-white flex justify-between items-center shadow-lg shrink-0 z-50">
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-3xl">eco</span>
+            <h1 class="text-xl font-black italic tracking-tighter uppercase">MINI MART XIN CHÀO!</h1>
+        </div>
+        <div class="text-right">
+            <p id="liveTime" class="font-bold text-lg tabular-nums">00:00:00</p>
+            <p class="text-[9px] font-bold opacity-70 uppercase">Vận hành bởi Tú Nga</p>
+        </div>
+    </header>
+
+    <main class="flex-1 flex overflow-hidden bg-[#f0f2f5]">
+        <div class="flex-1 flex flex-col p-6 overflow-hidden border-r border-slate-200">
+            <h2 class="text-slate-400 font-bold uppercase text-[10px] tracking-widest mb-4 shrink-0 px-2">CHI TIẾT GIỎ HÀNG</h2>
+            <div id="customerCartList" class="flex-1 overflow-y-auto space-y-3 pr-2 custom-scrollbar">
+                <div class="flex items-center gap-4 bg-white p-4 rounded-[1.5rem] shadow-sm">
+                    <img src="https://namxanh.vn/wp-content/uploads/2022/08/nam-dui-ga-baby-tuoi-2.jpg" class="w-14 h-14 rounded-xl object-cover shadow-sm">
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-bold text-slate-900 text-base">Nấm đùi gà baby tươi</h3>
+                        <p class="text-slate-400 text-[10px] font-medium mt-1 uppercase">65.000đ x 1</p>
+                    </div>
+                    <p class="text-xl font-black text-slate-900 tabular-nums">65.000đ</p>
+                </div>
+                <div class="flex items-center gap-4 bg-white p-4 rounded-[1.5rem] shadow-sm">
+                    <img src="https://storage.googleapis.com/sc_pcm_product/prod/2025/10/24/670863-8934563138165_3.webp" class="w-14 h-14 rounded-xl object-cover shadow-sm">
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-bold text-slate-900 text-base">Mì Hảo Hảo Tôm Chua Cay</h3>
+                        <p class="text-slate-400 text-[10px] font-medium mt-1 uppercase">4.500đ x 10</p>
+                    </div>
+                    <p class="text-xl font-black text-slate-900 tabular-nums">45.000đ</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-[400px] bg-white flex flex-col shadow-2xl shrink-0 z-10">
+            <div class="flex-1 overflow-y-auto custom-scrollbar p-8">
+                <div class="flex flex-col items-center text-center">
+                    <div class="mb-4 bg-green-50 px-4 py-2 rounded-2xl border border-green-100 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-green-600 text-sm">person</span>
+                        <span class="text-[10px] font-black text-green-800 uppercase tracking-tighter">Khách hàng: NGUYỄN ANH
+                        
+                        </span>
+                    </div>
+
+                    <div class="relative w-40 h-40 mb-4">
+                        <div class="p-2 bg-white border-4 border-slate-50 rounded-[2rem] shadow-inner h-full w-full relative overflow-hidden">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=MiniMart" class="w-full h-full rounded-xl opacity-90">
+                            <div class="scan-line"></div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-base font-black text-slate-900 uppercase italic tracking-tighter">QUÉT MÃ THANH TOÁN</h3>
+                    <p class="text-[9px] text-slate-400 font-bold mt-1 uppercase tracking-widest mb-6">Ngân hàng & Ví điện tử</p>
+                    
+                    <div id="promoNote" class="w-full bg-rose-50 border border-rose-100 p-3 rounded-2xl flex items-start gap-2 mb-6">
+                        <span class="material-symbols-outlined text-rose-500 text-sm">auto_awesome</span>
+                        <div class="text-left">
+                            <p class="text-[10px] font-black text-rose-600 uppercase">Ưu đãi đã áp dụng</p>
+                            <p class="text-[9px] text-rose-500 font-medium leading-tight">Bạn đã sử dụng mã [GIAM10]. Hệ thống tự động trừ chiết khấu vào đơn hàng này.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 p-8 rounded-t-[2.5rem] space-y-4 shadow-[0_-20px_50px_rgba(0,0,0,0.2)] shrink-0">
+                <div class="space-y-2">
+                    <div class="flex justify-between font-bold text-slate-500 text-[10px] uppercase tracking-widest">
+                        <span>Tạm tính (11 món):</span>
+                        <span class="text-slate-300">110.000đ</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-rose-400 text-[10px] uppercase tracking-widest">
+                        <span>Mã giảm giá:</span>
+                        <span>- 10.000đ</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-end border-t border-slate-700 pt-4">
+                    <div>
+                        <span class="text-slate-400 font-bold text-[9px] uppercase block mb-1 tracking-widest">Số tiền cần trả:</span>
+                        <span class="text-white font-black text-xs uppercase italic">Final Total</span>
+                    </div>
+                    <span class="text-5xl font-black text-green-400 tracking-tighter italic tabular-nums">100.000đ</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white p-3 text-center border-t border-slate-100 shrink-0">
+        <p class="text-[8px] font-bold text-slate-300 uppercase tracking-[0.4em]">QUÝ KHÁCH VUI LÒNG KIỂM TRA LẠI ĐƠN HÀNG TRƯỚC KHI RỜI QUẦY</p>
+    </footer>
+
+    <script>
+        function updateTime() {
+            document.getElementById('liveTime').innerText = new Date().toLocaleTimeString('vi-VN');
+        }
+        setInterval(updateTime, 1000); updateTime();
+    </script>
+</body>
+</html>
