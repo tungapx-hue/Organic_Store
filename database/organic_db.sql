@@ -213,3 +213,6 @@ VALUES (1, N'COD', 0);
 -- Review
 INSERT INTO reviews (user_id, product_id, rating, comment)
 VALUES (1, 1, 5, N'Rất tươi ngon!');
+
+INSERT INTO products (category_id, name, price, stock, unit, slug)
+VALUES (1, N'Cà chua bi Organic', 55000, 100, N'hộp', 'ca-chua-bi-organic');
