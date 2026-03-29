@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Mini Mart</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+        @layer components {
+            .sidebar {
+                @apply w-[260px] h-screen sticky top-0 left-0 bg-white flex flex-col py-8 px-4 border-r border-slate-100 shrink-0 z-50;
+            }
+            .sidebar-link {
+                @apply flex items-center gap-4 py-3 text-slate-500 hover:text-green-700 pl-5 transition-colors duration-200 hover:bg-green-50/50 rounded-xl;
+            }
+            .sidebar-link-active {
+                @apply flex items-center gap-4 py-3 text-green-700 font-bold border-l-4 border-green-700 pl-4 transition-all bg-green-50/50 rounded-r-xl;
+            }
+            .card-stat {
+                @apply bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100 flex flex-col justify-between hover:scale-[1.02] transition-transform duration-300;
+            }
+            .status-pill {
+                @apply px-3 py-1 rounded-full text-[10px] font-bold inline-block text-center min-w-[90px];
+            }
+        }
+        
+        @layer utilities {
+            .primary-gradient {
+                background: linear-gradient(135deg, #28a745 0%, #006e25 100%);
+            }
+            .botanical-shadow {
+                box-shadow: 0 12px 32px -4px rgba(25, 28, 29, 0.04);
+            }
+        }
+        
+        body { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-[#f8f9fa] text-slate-900 flex min-h-screen">
+
+    <aside class="fixed left-0 top-0 bottom-0 w-[260px] bg-white border-r border-slate-100 flex flex-col py-8 px-4 z-50">
+        <div class="mb-10 px-4"><span class="text-2xl font-black text-green-700 tracking-tighter uppercase block">MINI MART</span></div>
+        <nav class="flex flex-col gap-1.5">
+            <a href="#" class="flex items-center gap-4 py-3 px-4 bg-green-50 text-green-700 font-bold rounded-xl relative shadow-sm"><div class="absolute left-0 w-1.5 h-6 bg-green-700 rounded-r-full"></div><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">dashboard</span> <span class="text-sm font-bold">Tổng quan</span></a>
+            <a href="products.html" class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:bg-green-50 hover:text-green-700 rounded-xl transition-all"><span class="material-symbols-outlined">inventory_2</span> <span class="text-sm font-bold">Sản phẩm</span></a>
+            <a href="orders.html" class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:bg-green-50 hover:text-green-700 rounded-xl transition-all"><span class="material-symbols-outlined">shopping_cart</span> <span class="text-sm font-bold">Đơn hàng</span></a>
+            <a href="promotions.html" class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:bg-green-50 hover:text-green-700 rounded-xl transition-all"><span class="material-symbols-outlined">sell</span> <span class="text-sm font-bold">Khuyến mãi</span></a>
+            <a href="staff.html" class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:bg-green-50 hover:text-green-700 rounded-xl transition-all"><span class="material-symbols-outlined">badge</span> <span class="text-sm font-bold">Nhân viên</span></a>
+            <a href="users.html" class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:bg-green-50 hover:text-green-700 rounded-xl transition-all"><span class="material-symbols-outlined">group</span> <span class="text-sm font-bold">Khách hàng</span></a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 ml-[260px] flex flex-col min-w-0">
+        <header class="h-16 bg-white/80 backdrop-blur-md border-b border-slate-100 flex items-center justify-between px-8 sticky top-0 z-40">
+            <div class="relative w-full max-w-md">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 scale-90">search</span>
+                <input type="text" placeholder="Tìm kiếm nhanh..." class="w-full bg-slate-100 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-green-600/20 outline-none">
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="text-right">
+                    <p class="text-sm font-extrabold text-slate-900 leading-none uppercase">Nga Tú</p>
+                    <p class="text-[10px] text-green-700 font-bold uppercase mt-1 tracking-tight">Quản trị viên</p>
+                </div>
+                <div class="w-10 h-10 rounded-full border-2 border-green-100 overflow-hidden shadow-sm">
+                    <img class="w-full h-full object-cover" src="https://static.vecteezy.com/system/resources/previews/007/335/692/original/account-icon-template-vector.jpg" alt="Admin Avatar">
+                </div>
+            </div>
+        </header>
+
+        <section class="p-10 space-y-8">
+            <div class="flex flex-col">
+                <span class="text-[10px] font-bold text-green-700 uppercase tracking-[0.2em] mb-1">Cửa hàng Mini Mart</span>
+                <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 italic">Tổng quan hôm nay</h1>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card-stat">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-2.5 bg-green-100 text-green-700 rounded-2xl"><span class="material-symbols-outlined">payments</span></div>
+                        <span class="text-[10px] font-bold text-green-600 bg-green-50 px-2.5 py-1 rounded-lg">+12.5%</span>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase text-slate-400 font-bold tracking-widest">Doanh thu tháng</p>
+                        <p class="text-2xl font-black mt-1 text-slate-900">42.850.000 ₫</p>
+                    </div>
+                </div>
+
+                <div class="card-stat">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-2.5 bg-blue-100 text-blue-700 rounded-2xl"><span class="material-symbols-outlined">package_2</span></div>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase text-slate-400 font-bold tracking-widest">Đơn hàng mới</p>
+                        <p class="text-2xl font-black mt-1 text-slate-900">156 đơn</p>
+                    </div>
+                </div>
+
+                <div class="card-stat">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-2.5 bg-orange-100 text-orange-700 rounded-2xl"><span class="material-symbols-outlined">inventory_2</span></div>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase text-slate-400 font-bold tracking-widest">Sản phẩm</p>
+                        <p class="text-2xl font-black mt-1 text-slate-900">1.204 SP</p>
+                    </div>
+                </div>
+
+                <div class="card-stat">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-2.5 bg-purple-100 text-purple-700 rounded-2xl"><span class="material-symbols-outlined">group</span></div>
+                        <span class="text-[10px] font-bold text-purple-600 bg-purple-50 px-2.5 py-1 rounded-lg">+4%</span>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase text-slate-400 font-bold tracking-widest">Khách hàng</p>
+                        <p class="text-2xl font-black mt-1 text-slate-900">8.432</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-sm botanical-shadow">
+                <div class="flex justify-between items-center mb-8">
+                    <div>
+                        <h3 class="font-black text-xl text-slate-900 tracking-tight italic">Đơn hàng gần đây</h3>
+                        <p class="text-xs text-slate-400 mt-1">Giao dịch mới nhất cần được xử lý</p>
+                    </div>
+                    <button class="text-xs font-bold text-green-700 hover:text-white border border-green-700 hover:bg-green-700 px-5 py-2.5 rounded-xl transition-all">Xem tất cả</button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="text-[10px] uppercase tracking-widest text-slate-400 font-extrabold border-b border-slate-50">
+                                <th class="pb-4 pl-4">Mã đơn</th>
+                                <th class="pb-4">Khách hàng</th>
+                                <th class="pb-4 text-center">Trạng thái</th>
+                                <th class="pb-4 text-right pr-4">Tổng cộng</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-50">
+                            <tr class="hover:bg-green-50/30 transition-colors group">
+                                <td class="py-5 pl-4 font-bold text-green-700 text-xs">#MM-001</td>
+                                <td class="py-5">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-[10px] font-bold text-green-700 shadow-sm border border-white">NA</div>
+                                        <span class="font-extrabold text-sm text-slate-900">NGUYỄN VĂN A</span>
+                                    </div>
+                                </td>
+                                <td class="py-5 text-center">
+                                    <span class="status-pill bg-green-100 text-green-700 shadow-sm shadow-green-100">Đã thanh toán</span>
+                                </td>
+                                <td class="py-5 text-right pr-4 font-black text-slate-900 tracking-tight">550.000 ₫</td>
+                            </tr>
+                            <tr class="hover:bg-green-50/30 transition-colors group">
+                                <td class="py-5 pl-4 font-bold text-green-700 text-xs">#MM-9832</td>
+                                <td class="py-5 font-extrabold text-sm text-slate-900 uppercase">Văn Lộc</td>
+                                <td class="py-5 text-center">
+                                    <span class="status-pill bg-blue-100 text-blue-700 shadow-sm shadow-blue-100">Đang giao hàng</span>
+                                </td>
+                                <td class="py-5 text-right pr-4 font-black text-slate-900 tracking-tight">245.000 ₫</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer class="mt-auto border-t border-slate-100 bg-white px-10 py-5 flex items-center justify-between text-[11px] text-slate-400 font-bold">
+            <span class="text-green-700 font-extrabold uppercase tracking-widest">MINI MART</span>
+            <div class="flex items-center gap-6">
+                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">mail</span> minimart@email.com</span>
+                <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">call</span> +84 28 1234 5678</span>
+            </div>
+        </footer>
+    </main>
+
+    <button class="fixed bottom-8 right-8 primary-gradient text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg shadow-green-600/30 hover:scale-110 hover:rotate-90 transition-all duration-300 z-50">
+        <span class="material-symbols-outlined">add</span>
+    </button>
+
+</body>
+</html>
