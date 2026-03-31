@@ -1,1 +1,558 @@
-<script type="module" src="./assets/js/main.js"></script>
+
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Mini Mart - Online Shopping</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Icons -->
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error-container": "#93000a",
+              "tertiary-fixed-dim": "#ffb691",
+              "primary-fixed-dim": "#b6c4ff",
+              "surface-variant": "#e0e3e5",
+              "secondary-container": "#446ce4",
+              "on-background": "#191c1e",
+              "secondary-fixed": "#dce1ff",
+              "on-secondary-container": "#fffbff",
+              "surface-container-highest": "#e0e3e5",
+              "outline": "#757682",
+              "on-surface-variant": "#444651",
+              "on-secondary": "#ffffff",
+              "inverse-on-surface": "#eff1f3",
+              "surface-dim": "#d8dadc",
+              "tertiary": "#4b1c00",
+              "surface-container-low": "#f2f4f6",
+              "surface": "#f7f9fb",
+              "primary-container": "#1e3a8a",
+              "inverse-primary": "#b6c4ff",
+              "primary-fixed": "#dce1ff",
+              "on-primary-fixed": "#00164e",
+              "on-tertiary-container": "#f39461",
+              "on-tertiary-fixed": "#341100",
+              "background": "#f7f9fb",
+              "tertiary-fixed": "#ffdbcb",
+              "tertiary-container": "#6e2c00",
+              "error": "#ba1a1a",
+              "surface-bright": "#f7f9fb",
+              "on-primary": "#ffffff",
+              "surface-tint": "#4059aa",
+              "on-primary-container": "#90a8ff",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#e6e8ea",
+              "error-container": "#ffdad6",
+              "surface-container": "#eceef0",
+              "on-tertiary-fixed-variant": "#773205",
+              "on-secondary-fixed-variant": "#003baf",
+              "secondary": "#2552ca",
+              "on-secondary-fixed": "#00164e",
+              "on-error": "#ffffff",
+              "secondary-fixed-dim": "#b6c4ff",
+              "primary": "#00236f",
+              "inverse-surface": "#2d3133",
+              "on-tertiary": "#ffffff",
+              "outline-variant": "#c5c5d3",
+              "on-surface": "#191c1e",
+              "on-primary-fixed-variant": "#264191"
+            },
+            fontFamily: {
+              "headline": ["Lexend"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<!-- Robust Icon & CSS Fix (Loaded AFTER Tailwind) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+<link rel="stylesheet" href="assets/css/user-style.css" />
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined' !important;
+            font-weight: normal !important;
+            font-style: normal !important;
+            font-size: 24px !important;
+            line-height: 1 !important;
+            display: inline-block !important;
+            white-space: nowrap !important;
+            word-wrap: normal !important;
+            direction: ltr !important;
+            -webkit-font-smoothing: antialiased !important;
+            text-rendering: optimizeLegibility !important;
+            -moz-osx-font-smoothing: grayscale !important;
+            font-feature-settings: 'liga' !important;
+            text-transform: none !important;
+            letter-spacing: normal !important;
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24 !important;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Lexend', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- SideNavBar (Desktop Shell) -->
+<aside class="hidden md:flex flex-col fixed h-screen left-0 top-0 w-64 bg-gradient-to-b from-[#0c1a3e] to-[#00236f] z-50 text-white shadow-2xl py-6 px-4">
+    <div class="flex items-center gap-3 px-2 mb-10">
+        <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-lg">
+            <span class="material-symbols-outlined text-[#00236f] text-2xl">redeem</span>
+        </div>
+        <div class="flex flex-col">
+            <span class="text-xl font-bold text-white tracking-tight font-headline leading-none">Mini Mart</span>
+            <span class="text-[10px] text-blue-300/70 uppercase tracking-widest mt-1 font-bold">Hệ thống mua sắm</span>
+        </div>
+    </div>
+
+    <nav class="flex flex-col gap-1">
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-white bg-blue-800 font-bold shadow-lg" href="index.html">
+            <span class="material-symbols-outlined">home</span>
+            <span class="font-medium text-sm">Trang chủ</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="pages/user/products.html">
+            <span class="material-symbols-outlined">grid_view</span>
+            <span class="font-medium text-sm">Danh mục</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="pages/user/explore.html">
+            <span class="material-symbols-outlined">explore</span>
+            <span class="font-medium text-sm">Khám phá</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="pages/user/coupons.html" data-auth="true">
+            <span class="material-symbols-outlined">local_offer</span>
+            <span class="font-medium text-sm">Mã giảm giá</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="pages/user/orders.html" data-auth="true">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span class="font-medium text-sm">Đơn hàng</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="pages/user/favorite.html" data-auth="true">
+            <span class="material-symbols-outlined">favorite</span>
+            <span class="font-medium text-sm">Yêu thích</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="pages/user/settings.html" data-auth="true">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-medium text-sm">Cài đặt</span>
+        </a>
+    </nav>
+
+    <div class="mt-auto p-4 bg-blue-800/30 rounded-2xl border border-white/5" id="sidebar-account-section">
+        <!-- Populated by auth.js -->
+        <div class="animate-pulse space-y-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-blue-800 rounded-full"></div>
+                <div class="flex-1 h-3 bg-blue-800 rounded"></div>
+            </div>
+            <div class="h-8 bg-blue-800 rounded-xl"></div>
+        </div>
+    </div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-64 min-h-screen flex flex-col">
+<!-- TopNavBar (Horizontal) -->
+<header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md flex items-center justify-between px-8 h-20 w-full shadow-sm">
+    <div class="flex items-center gap-8 flex-1">
+        <!-- Search Bar -->
+        <div class="relative flex-1 max-w-xl">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+            <input class="w-full pl-12 pr-4 py-3 bg-slate-100 border-none rounded-xl focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Tìm kiếm sản phẩm..." type="text">
+        </div>
+    </div>
+    
+    <div class="flex items-center gap-4 ml-4">
+        <button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full relative">
+            <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <button onclick="window.location.href='pages/cart.html'" class="p-2 text-slate-600 hover:bg-slate-100 rounded-full relative" data-auth="true">
+            <span class="material-symbols-outlined">shopping_cart</span>
+            <span class="absolute top-0 right-0 bg-[#2552ca] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">12</span>
+        </button>
+        <div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+            <div class="text-right hidden sm:block">
+                <p class="text-xs font-bold text-slate-900 leading-none">Tú Nga</p>
+                <p class="text-[10px] text-slate-400 mt-1 uppercase font-bold">Thành viên</p>
+            </div>
+            <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/10">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Nga" alt="Avatar">
+            </div>
+        </div>
+    </div>
+</header>
+<!-- Canvas Content -->
+<div class="p-6 md:p-8 space-y-10 max-w-7xl mx-auto">
+<!-- Category Chips Section -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-xl font-bold font-headline text-primary" style="">Danh mục phổ biến</h2>
+<button class="text-secondary font-semibold text-sm hover:underline" style="">Xem tất cả</button>
+</div>
+<div class="flex gap-3 overflow-x-auto pb-2 scrollbar-hide" id="category-filters">
+<button onclick="filterProducts('all', this)" class="category-btn flex-none px-6 py-2.5 bg-primary text-white rounded-full font-medium text-sm transition-transform active:scale-95" style="">Tất cả</button>
+<button onclick="filterProducts('kem', this)" class="category-btn flex-none px-6 py-2.5 bg-white border border-outline-variant text-on-surface-variant rounded-full font-medium text-sm hover:bg-surface-container-low transition-colors" style="">Kem</button>
+<button onclick="filterProducts('nuoc', this)" class="category-btn flex-none px-6 py-2.5 bg-white border border-outline-variant text-on-surface-variant rounded-full font-medium text-sm hover:bg-surface-container-low transition-colors" style="">Nước giải khát</button>
+<button onclick="filterProducts('mi', this)" class="category-btn flex-none px-6 py-2.5 bg-white border border-outline-variant text-on-surface-variant rounded-full font-medium text-sm hover:bg-surface-container-low transition-colors" style="">Mì gói</button>
+<button onclick="filterProducts('banh', this)" class="category-btn flex-none px-6 py-2.5 bg-white border border-outline-variant text-on-surface-variant rounded-full font-medium text-sm hover:bg-surface-container-low transition-colors" style="">Bánh kẹo</button>
+<button onclick="filterProducts('sua', this)" class="category-btn flex-none px-6 py-2.5 bg-white border border-outline-variant text-on-surface-variant rounded-full font-medium text-sm hover:bg-surface-container-low transition-colors" style="">Sữa tươi</button>
+<button onclick="filterProducts('gia-dung', this)" class="category-btn flex-none px-6 py-2.5 bg-white border border-outline-variant text-on-surface-variant rounded-full font-medium text-sm hover:bg-surface-container-low transition-colors" style="">Đồ gia dụng</button>
+</div>
+</section>
+<!-- Promotions / Featured (Asymmetric Bento) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 relative h-64 rounded-2xl overflow-hidden group">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="vibrant grocery store aisle with fresh produce and bright lighting casting soft shadows on clean floors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDslyWIQWiX58UwDJv9fHaAXNWlRntISOOcX58fwJ2aIGdJuqiY8eleFyqeJzo--vytNdnQ-51Q-DVp09kZt33hgsLWeFPv_1s6zbwIkzMN2UQo4nVnKqRh92gQtVRIBVFBRtJlhBgAUmjiESXVxOQ_F7iQ7Tovf_QgGEgWxtzf7O2bF3uJi1gKitcHHx1D7xjCEAYnuCfQ0sqd0FVm26qGPWWcDMs4NMpni26B2A84nNvnS6U9tkX7lETq5U6n1iw9_P4QvlXRuhts" style="">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-transparent flex flex-col justify-center px-10 text-white">
+<span class="bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full text-xs font-bold w-fit mb-4" style="">GIẢM ĐẾN 30%</span>
+<h3 class="text-3xl font-extrabold font-headline mb-2 leading-tight" style="">Cuối tuần rực rỡ<br>Sắm sửa thả ga</h3>
+<p class="text-blue-100 mb-6 max-w-xs" style="">Ưu đãi độc quyền cho khách hàng thân thiết tại Mini Mart.</p>
+<button class="bg-white text-primary px-6 py-2.5 rounded-xl font-bold w-fit active:scale-95 transition-transform" style="">Mua ngay</button>
+</div>
+</div>
+<div class="bg-secondary-fixed text-on-secondary-fixed-variant p-8 rounded-2xl flex flex-col justify-between relative overflow-hidden">
+<div class="z-10">
+<h4 class="text-xl font-bold font-headline mb-2" style="">Giao hàng 30p</h4>
+<p class="text-sm opacity-80" style="">Miễn phí vận chuyển cho đơn hàng từ 200.000đ.</p>
+</div>
+<span class="material-symbols-outlined text-8xl absolute -bottom-4 -right-4 opacity-10" data-icon="local_shipping" style="">local_shipping</span>
+<div class="z-10 mt-4">
+<span class="text-2xl font-black font-headline" style="">Nhanh &amp; Miễn phí</span>
+</div>
+</div>
+</section>
+<!-- Product Grid -->
+<section>
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-2xl font-bold font-headline text-on-background" style="">Sản phẩm nổi bật</h2>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" style="">
+<span class="material-symbols-outlined text-sm" data-icon="tune" style="">tune</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-colors" style="">
+<span class="material-symbols-outlined text-sm" data-icon="grid_view" style="">grid_view</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-6" id="product-grid">
+            <div class="product-card flex flex-col bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm group hover:shadow-xl hover:-translate-y-1 transition-all relative cursor-pointer" data-category="trai-cay" onclick="window.location.href='pages/user/product-detail.html'">
+                <button onclick="event.stopPropagation(); Auth.toggleFavorite(this, 'apple-01')" class="absolute top-4 right-4 z-10 w-8 h-8 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-white hover:text-red-500 transition-all flex items-center justify-center group/fav" data-auth="true">
+                    <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 0">favorite</span>
+                </button>
+                <div class="h-48 overflow-hidden relative">
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="close-up photo of fresh organic red apples in a wooden crate" src="https://lh3.googleusercontent.com/aida-public/AG8uY8z4E0zQpZ19D8C0S6P7d8S9A0B1C2D3E4F5G6H7I8J9K0L1M2N3O4P5Q6R7S8T9U0V1W2X3Y4Z" style="">
+                    <div class="absolute bottom-3 right-3">
+                        <button onclick="event.stopPropagation(); addToCart('Táo đỏ Organic')" class="w-10 h-10 bg-white shadow-lg rounded-xl flex items-center justify-center text-blue-700 hover:bg-blue-700 hover:text-white transition-all transform translate-y-12 group-hover:translate-y-0 duration-300" data-auth="true">
+                            <span class="material-symbols-outlined">add_shopping_cart</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center gap-1 mb-2">
+                        <span class="material-symbols-outlined text-orange-400 text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+                        <span class="text-xs font-bold text-slate-700">4.8</span>
+                    </div>
+                    <h3 class="font-bold text-blue-950 mb-1 line-clamp-1">Táo đỏ Organic</h3>
+                    <p class="text-[11px] text-slate-400 mb-4 uppercase font-bold tracking-wider">Trái cây nhập khẩu</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-black text-blue-700">65.000đ</span>
+                        <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation();">MUA NGAY</button>
+                    </div>
+                </div>
+            </div>
+<!-- Product 1 -->
+<div class="product-card flex flex-col bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm group hover:shadow-xl hover:-translate-y-1 transition-all relative cursor-pointer" data-category="kem" onclick="window.location.href='pages/user/product-detail.html'">
+    <button onclick="event.stopPropagation(); Auth.toggleFavorite(this, 'ice-01')" class="absolute top-4 right-4 z-10 w-8 h-8 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-white hover:text-red-500 transition-all flex items-center justify-center group/fav" data-auth="true">
+        <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 0">favorite</span>
+    </button>
+    <div class="h-48 overflow-hidden relative">
+        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="close up of premium chocolate ice cream in a tub with condensation and creamy texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoQFpVFTPRRUujh6g-lo7o2WiJBR6wmxZwf8BneVCklxdY6i9pKJBxEPg0ijbiFKMofH-KXV1iamk31Y3_I-FjCFnkxPRfeAC3EKfl-FTS_6LJ2yAIOxjLA7QTT3v4ZR3-H-zjRFivlbpHNfsDbj-79SrceUUWgyHv-2n6ehGWaESZfdgRjpkaZPbfNbxuCoS6GVIIDoowCveXK1swAuxwnAz5vIJfv3429bCiwGHxhBeZCJS7hJDmFu0isz-Bq7_XdCj6gVKT6UYw" style="">
+        <div class="absolute bottom-3 right-3">
+            <button onclick="event.stopPropagation(); addToCart('Kem Vinamilk Socola 400ml')" class="w-10 h-10 bg-white shadow-lg rounded-xl flex items-center justify-center text-blue-700 hover:bg-blue-700 hover:text-white transition-all transform translate-y-12 group-hover:translate-y-0 duration-300" data-auth="true">
+                <span class="material-symbols-outlined">add_shopping_cart</span>
+            </button>
+        </div>
+    </div>
+    <div class="p-5">
+        <div class="flex items-center gap-1 mb-2">
+            <span class="material-symbols-outlined text-orange-400 text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+            <span class="text-xs font-bold text-slate-700">4.5</span>
+        </div>
+        <h3 class="font-bold text-blue-950 mb-1 line-clamp-1">Kem Vinamilk Socola 400ml</h3>
+        <p class="text-[11px] text-slate-400 mb-4 uppercase font-bold tracking-wider">Kem</p>
+        <div class="flex items-center justify-between">
+            <span class="text-lg font-black text-blue-700">15.000đ</span>
+            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation();">MUA NGAY</button>
+        </div>
+    </div>
+</div>
+<!-- Product 2 -->
+<div class="product-card flex flex-col bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm group hover:shadow-xl hover:-translate-y-1 transition-all relative cursor-pointer" data-category="nuoc" onclick="window.location.href='pages/user/product-detail.html'">
+    <button onclick="event.stopPropagation(); Auth.toggleFavorite(this, 'water-01')" class="absolute top-4 right-4 z-10 w-8 h-8 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-white hover:text-red-500 transition-all flex items-center justify-center group/fav" data-auth="true">
+        <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 0">favorite</span>
+    </button>
+    <div class="h-48 overflow-hidden relative">
+        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="chilled plastic water bottle with condensation droplets on a clean minimalist light blue background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAunflwHBTQqowNBj4mJD_K5ZMnPbYMa0zzGa2c7KbBriS5hUfwwSwxjcbFaLaDnK2c0xNjO4cjpu8odYj6ghAU91s05WSW05gfsXzvoNx2NY6uKq3EgbOh7ks1aOdVRs7gQ59fGFxyN8yRFHGYFNcs2F8KCmzSZzs08ZoSYMJwDV4du8ZsPgKUOVE-qFX3MZSfjSDMq0VWN0u206Hcw9TH4WfAGGKlSroBfjn6H_HbdSg8Gl0N1xQrfIGmlXTuV9QJIQ6FjiCAvy3Y" style="">
+        <div class="absolute bottom-3 right-3">
+            <button onclick="event.stopPropagation(); addToCart('Nước khoáng Lavie 500ml')" class="w-10 h-10 bg-white shadow-lg rounded-xl flex items-center justify-center text-blue-700 hover:bg-blue-700 hover:text-white transition-all transform translate-y-12 group-hover:translate-y-0 duration-300" data-auth="true">
+                <span class="material-symbols-outlined">add_shopping_cart</span>
+            </button>
+        </div>
+    </div>
+    <div class="p-5">
+        <div class="flex items-center gap-1 mb-2">
+            <span class="material-symbols-outlined text-orange-400 text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+            <span class="text-xs font-bold text-slate-700">4.9</span>
+        </div>
+        <h3 class="font-bold text-blue-950 mb-1 line-clamp-1">Nước khoáng Lavie 500ml</h3>
+        <p class="text-[11px] text-slate-400 mb-4 uppercase font-bold tracking-wider">Nước giải khát</p>
+        <div class="flex items-center justify-between">
+            <span class="text-lg font-black text-blue-700">6.000đ</span>
+            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation();">MUA NGAY</button>
+        </div>
+    </div>
+</div>
+<!-- Product 3 -->
+<div class="product-card flex flex-col bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm group hover:shadow-xl hover:-translate-y-1 transition-all relative cursor-pointer" data-category="mi" onclick="window.location.href='pages/user/product-detail.html'">
+    <button onclick="event.stopPropagation(); Auth.toggleFavorite(this, 'noodle-01')" class="absolute top-4 right-4 z-10 w-8 h-8 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-white hover:text-red-500 transition-all flex items-center justify-center group/fav" data-auth="true">
+        <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 0">favorite</span>
+    </button>
+    <div class="h-48 overflow-hidden relative">
+        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="bowl of hot instant noodles with steam rising and colorful vegetable garnish in professional studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHdJAMUnFm6QRi3UssgTu_IkOUvIGYABI6r9sPYlwXERa6xtRz5-EclqNjaCvMrkSM90UTeIcr53paWMQpEV9DNa93GzbRpoXSIsvjMV__tSGBoDZpbJf4SaJ3_5dt54YjKIXNnKNrnWWXjZgvchUrS-69VEkvT85Em6yPjNuEbrAjUg7cTKdhcrzlzQD4AciFTGel-tKXW1UvO-I7fEG0LePBcnCCZE-FHcycxjljMYEh-FV-i8L0uGzZM8F7TTc1mqfYbmX6RQsi" style="">
+        <div class="absolute bottom-3 right-3">
+            <button onclick="event.stopPropagation(); addToCart('Mì Hảo Hảo Tôm Chua Cay')" class="w-10 h-10 bg-white shadow-lg rounded-xl flex items-center justify-center text-blue-700 hover:bg-blue-700 hover:text-white transition-all transform translate-y-12 group-hover:translate-y-0 duration-300" data-auth="true">
+                <span class="material-symbols-outlined">add_shopping_cart</span>
+            </button>
+        </div>
+    </div>
+    <div class="p-5">
+        <div class="flex items-center gap-1 mb-2">
+            <span class="material-symbols-outlined text-orange-400 text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+            <span class="text-xs font-bold text-slate-700">4.7</span>
+        </div>
+        <h3 class="font-bold text-blue-950 mb-1 line-clamp-1">Mì Hảo Hảo Tôm Chua Cay</h3>
+        <p class="text-[11px] text-slate-400 mb-4 uppercase font-bold tracking-wider">Mì gói</p>
+        <div class="flex items-center justify-between">
+            <span class="text-lg font-black text-blue-700">4.500đ</span>
+            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation();">MUA NGAY</button>
+        </div>
+    </div>
+</div>
+<!-- Product 4 -->
+<div class="product-card flex flex-col bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm group hover:shadow-xl hover:-translate-y-1 transition-all relative cursor-pointer" data-category="banh" onclick="window.location.href='pages/user/product-detail.html'">
+    <button onclick="event.stopPropagation(); Auth.toggleFavorite(this, 'candy-01')" class="absolute top-4 right-4 z-10 w-8 h-8 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-white hover:text-red-500 transition-all flex items-center justify-center group/fav" data-auth="true">
+        <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 0">favorite</span>
+    </button>
+    <div class="h-48 overflow-hidden relative">
+        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="variety of colorful fruit candies and jellies arranged artistically on a white marble surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEzHpppdH21R0MP5ced66Cd0DKgNZcWUDj7PvQvOMfHO_Wh0aEsDfZw--PAtIjtCNos3-ug7MY8oUdzaMBmm1LPPTq-cfAZZsuErTWvDLnohrFxU3wuCmmLhRslxEyzff17kTkpuW6tuKW0eOGCbUkL3RmIrLTr-GglFtaVTA5Tprpn3zHattBfbhbX8qjJAJacEtX7fbr4REfBZq4weIV7wWXytdRS9wVQGPyli7iBIgpxsEI2n5KXPHF_TbmUqoTZe1tUmKyAez8" style="">
+        <div class="absolute bottom-3 right-3">
+            <button onclick="event.stopPropagation(); addToCart('Kẹo dẻo Oishi Trái cây mix')" class="w-10 h-10 bg-white shadow-lg rounded-xl flex items-center justify-center text-blue-700 hover:bg-blue-700 hover:text-white transition-all transform translate-y-12 group-hover:translate-y-0 duration-300" data-auth="true">
+                <span class="material-symbols-outlined">add_shopping_cart</span>
+            </button>
+        </div>
+    </div>
+    <div class="p-5">
+        <div class="flex items-center gap-1 mb-2">
+            <span class="material-symbols-outlined text-orange-400 text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+            <span class="text-xs font-bold text-slate-700">4.6</span>
+        </div>
+        <h3 class="font-bold text-blue-950 mb-1 line-clamp-1">Kẹo dẻo Oishi Trái cây mix</h3>
+        <p class="text-[11px] text-slate-400 mb-4 uppercase font-bold tracking-wider">Bánh kẹo</p>
+        <div class="flex items-center justify-between">
+            <span class="text-lg font-black text-blue-700">12.000đ</span>
+            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation();">MUA NGAY</button>
+        </div>
+    </div>
+</div>
+<!-- Product 5 -->
+<div class="product-card flex flex-col bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm group hover:shadow-xl hover:-translate-y-1 transition-all relative cursor-pointer" data-category="sua" onclick="window.location.href='pages/user/product-detail.html'">
+    <button onclick="event.stopPropagation(); Auth.toggleFavorite(this, 'sua-01')" class="absolute top-4 right-4 z-10 w-8 h-8 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-white hover:text-red-500 transition-all flex items-center justify-center group/fav" data-auth="true">
+        <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 0">favorite</span>
+    </button>
+    <div class="h-48 overflow-hidden relative">
+        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="fresh milk carton on a clean wooden table with sunlight coming through a window" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOJb7R2bo3Wo_kPWjTvGpmzqCniXYL_dldDlP65ztM6NN2yrbocw05wSiWWTkptOVJfpF8G4YYjnOnOHF6gTs6yN9NaiaPCTFKhTZ8gZDrIwwlEtdYbt3CoDrnOQYHYlan3tem1fbZefm29gzTZKZ1s6oEfk4zDl9zd-lBX4JuzEYNdhjPFGfJ4TI7Nss2iVraG9SaXvgbJgkEBrYBKLojAODgxu62YkHw4lvcrwUt9I72K0eynyKTV2nywAamODzbFWVQUpx6rCqX" style="">
+        <div class="absolute bottom-3 right-3">
+            <button onclick="event.stopPropagation(); addToCart('Sữa tươi TH Ít đường 1L')" class="w-10 h-10 bg-white shadow-lg rounded-xl flex items-center justify-center text-blue-700 hover:bg-blue-700 hover:text-white transition-all transform translate-y-12 group-hover:translate-y-0 duration-300" data-auth="true">
+                <span class="material-symbols-outlined">add_shopping_cart</span>
+            </button>
+        </div>
+    </div>
+    <div class="p-5">
+        <div class="flex items-center gap-1 mb-2">
+            <span class="material-symbols-outlined text-orange-400 text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+            <span class="text-xs font-bold text-slate-700">4.8</span>
+        </div>
+        <h3 class="font-bold text-blue-950 mb-1 line-clamp-1">Sữa tươi TH Ít đường 1L</h3>
+        <p class="text-[11px] text-slate-400 mb-4 uppercase font-bold tracking-wider">Sữa tươi</p>
+        <div class="flex items-center justify-between">
+            <span class="text-lg font-black text-blue-700">32.000đ</span>
+            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation();">MUA NGAY</button>
+        </div>
+    </div>
+</div>
+<!-- Product 6, 7, 8 (Consolidated Update) -->
+<div class="product-card flex flex-col bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm group hover:shadow-xl hover:-translate-y-1 transition-all relative cursor-pointer" data-category="banh" onclick="window.location.href='pages/user/product-detail.html'">
+    <button onclick="event.stopPropagation(); Auth.toggleFavorite(this, 'kitkat-01')" class="absolute top-4 right-4 z-10 w-8 h-8 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-white hover:text-red-500 transition-all flex items-center justify-center group/fav" data-auth="true">
+        <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 0">favorite</span>
+    </button>
+    <div class="h-48 overflow-hidden relative">
+        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="assorted chocolate bars in colorful wrappers arranged on a bright background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-bTnzgpfGzJnCet0xuGKuwKlbpxMYrielh-Aj6CB3LXJsoaJxRzEHGb65Ts5R-Ucw8v4wUdg5SNFTFRkE2DWMpktV-CmbrZMMQjpHz31EDBKn6f-0OAeAM3g1eOUS8-wYe6fUN2YbcDtlXD0KxHh7LwjYLzgmmfpGIr2VhYcupnVFVoF7RGxA2R2H-diEYtIYWi0E8TyNnx6a6g36_s3jiUhySEI1yhbqBnc2pVoUPGIZpqXfqwvBM-qiITl5dcXRn-inkmcypDDC" style="">
+        <div class="absolute bottom-3 right-3">
+            <button onclick="event.stopPropagation(); addToCart('Bánh KitKat Socola 4 Thanh')" class="w-10 h-10 bg-white shadow-lg rounded-xl flex items-center justify-center text-blue-700 hover:bg-blue-700 hover:text-white transition-all transform translate-y-12 group-hover:translate-y-0 duration-300" data-auth="true">
+                <span class="material-symbols-outlined">add_shopping_cart</span>
+            </button>
+        </div>
+    </div>
+    <div class="p-5">
+        <h3 class="font-bold text-blue-950 mb-1 line-clamp-1">Bánh KitKat Socola 4 Thanh</h3>
+        <p class="text-[11px] text-slate-400 mb-4 uppercase font-bold tracking-wider">Bánh kẹo</p>
+        <div class="flex items-center justify-between">
+            <span class="text-lg font-black text-blue-700">18.500đ</span>
+            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation();">MUA NGAY</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card flex flex-col bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm group hover:shadow-xl hover:-translate-y-1 transition-all relative cursor-pointer" data-category="nuoc" onclick="window.location.href='pages/user/product-detail.html'">
+    <button onclick="event.stopPropagation(); Auth.toggleFavorite(this, 'coke-01')" class="absolute top-4 right-4 z-10 w-8 h-8 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-white hover:text-red-500 transition-all flex items-center justify-center group/fav" data-auth="true">
+        <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 0">favorite</span>
+    </button>
+    <div class="h-48 overflow-hidden relative">
+        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="classic red coca-cola can with ice cubes and condensation droplets in crisp high resolution" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvCD5HODbF8Dtc-SCmBqJHCTK9LT5FDXNzWeY2tdXRD24joAGsymZMMCrBUvTMIHCfQJSlmduHmhnAD_1f-4yJZsmUE2mOHJJkWfC_QZDfIQyFYJqrsI9GJb1HsW_7Stsi99PoqCaCpmEzXPGJrnVFl7J-rH13tbORdLy7qzDugs24BrEGSsJAPoH_ZFVQmr88PZIdHmVPlCj-huryKm_DuTpMP4vnRGm-zY7botRQ8CGUFGrBkfOZUXz_kqgBv4lbxt6cgnG_TN2a" style="">
+        <div class="absolute bottom-3 right-3">
+            <button onclick="event.stopPropagation(); addToCart('Coca-Cola Lon 330ml')" class="w-10 h-10 bg-white shadow-lg rounded-xl flex items-center justify-center text-blue-700 hover:bg-blue-700 hover:text-white transition-all transform translate-y-12 group-hover:translate-y-0 duration-300" data-auth="true">
+                <span class="material-symbols-outlined">add_shopping_cart</span>
+            </button>
+        </div>
+    </div>
+    <div class="p-5">
+        <h3 class="font-bold text-blue-950 mb-1 line-clamp-1">Coca-Cola Lon 330ml</h3>
+        <p class="text-[11px] text-slate-400 mb-4 uppercase font-bold tracking-wider">Nước giải khát</p>
+        <div class="flex items-center justify-between">
+            <span class="text-lg font-black text-blue-700">10.000đ</span>
+            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation();">MUA NGAY</button>
+        </div>
+    </div>
+</div>
+
+<div class="product-card flex flex-col bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm group hover:shadow-xl hover:-translate-y-1 transition-all relative cursor-pointer" data-category="banh" onclick="window.location.href='pages/user/product-detail.html'">
+    <button onclick="event.stopPropagation(); Auth.toggleFavorite(this, 'lays-01')" class="absolute top-4 right-4 z-10 w-8 h-8 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-white hover:text-red-500 transition-all flex items-center justify-center group/fav" data-auth="true">
+        <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 0">favorite</span>
+    </button>
+    <div class="h-48 overflow-hidden relative">
+        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="bag of potato chips being poured into a bowl with salt and spice details visible" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8ssUUhLbYq4pokbVVzDqe7Owomn0YVXDBa9iKh_OU4g31p4qm1jlHwwz9dImx6Ixx9_drtPQKuK44HjGvVHW237UN26XFHD8skmWFomJ0MvCZOy8Mktnl6II4IoMe2NcReslqcul-RemqLfmmgtijXadx_e2Cpvh2yR7T0mpHakISvA2bmLAgW6Eb24nl-00OpZDr7zXO1-BOuz_5Y5UBLO6SUlpGLZVfQVBOe4MM-iVVtt_CgjqququGl3p12_ADIJJoWDUs9urR" style="">
+        <div class="absolute bottom-3 right-3">
+            <button onclick="event.stopPropagation(); addToCart('Snack Khoai Tây Lay\'s Tự Nhiên')" class="w-10 h-10 bg-white shadow-lg rounded-xl flex items-center justify-center text-blue-700 hover:bg-blue-700 hover:text-white transition-all transform translate-y-12 group-hover:translate-y-0 duration-300" data-auth="true">
+                <span class="material-symbols-outlined">add_shopping_cart</span>
+            </button>
+        </div>
+    </div>
+    <div class="p-5">
+        <h3 class="font-bold text-blue-950 mb-1 line-clamp-1">Snack Khoai Tây Lay's Tự Nhiên</h3>
+        <p class="text-[11px] text-slate-400 mb-4 uppercase font-bold tracking-wider">Bánh kẹo</p>
+        <div class="flex items-center justify-between">
+            <span class="text-lg font-black text-blue-700">14.000đ</span>
+            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation();">MUA NGAY</button>
+        </div>
+    </div>
+</div>
+</div>
+</section>
+<!-- Bottom Margin for Mobile Nav -->
+<div class="h-20 md:hidden"></div>
+</div>
+<!-- Footer -->
+<footer class="mt-auto border-t border-slate-100 bg-white px-10 py-5 hidden md:flex items-center justify-between text-[11px] text-slate-400 font-bold">
+<span class="text-blue-800 font-extrabold uppercase tracking-widest">MINI MART</span>
+<div class="flex items-center gap-6">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">mail</span> minimart@email.com</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">call</span> +84 28 1234 5678</span>
+</div>
+</footer>
+</main>
+<!-- BottomNavBar (Mobile Shell) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_10px_rgba(0,0,0,0.05)] flex justify-around items-center py-3 pb-safe">
+<a class="flex flex-col items-center text-[#2552ca] dark:text-blue-400 font-bold" href="#" style="">
+<span class="material-symbols-outlined" data-icon="storefront" style="">storefront</span>
+<span class="text-[10px] uppercase tracking-wider font-body mt-1" style="">Cửa hàng</span>
+</a>
+<a class="flex flex-col items-center text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg p-1 transition-all" href="#" style="">
+<span class="material-symbols-outlined" data-icon="search" style="">search</span>
+<span class="text-[10px] uppercase tracking-wider font-body mt-1" style="">Tìm kiếm</span>
+</a>
+<a class="flex flex-col items-center text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg p-1 transition-all" href="#" style="">
+<span class="material-symbols-outlined" data-icon="receipt_long" style="">receipt_long</span>
+<span class="text-[10px] uppercase tracking-wider font-body mt-1" style="">Đơn hàng</span>
+</a>
+<a class="flex flex-col items-center text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg p-1 transition-all" href="#" style="">
+<span class="material-symbols-outlined" data-icon="shopping_cart" style="">shopping_cart</span>
+<span class="text-[10px] uppercase tracking-wider font-body mt-1" style="">Giỏ hàng</span>
+</a>
+</nav>
+<!-- Floating Action Button (Cart Quick View) -->
+<button class="fixed bottom-24 right-6 md:bottom-8 md:right-8 w-14 h-14 bg-secondary text-white rounded-full shadow-2xl flex items-center justify-center group z-40 active:scale-90 transition-transform" style="">
+<span class="material-symbols-outlined text-2xl" data-icon="shopping_basket" style="">shopping_basket</span>
+<span class="absolute -top-1 -right-1 bg-tertiary-container text-white text-[10px] font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-surface" style="">12</span>
+</button>
+
+<!-- Toast Notification -->
+<div id="toast" class="fixed top-6 right-6 z-[200] bg-[#00236f] text-white px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-3 transform translate-x-[200%] transition-transform duration-300 font-bold text-sm">
+<span class="material-symbols-outlined">check_circle</span>
+<span id="toastMsg">Đã thêm vào giỏ!</span>
+</div>
+
+<script>
+function addToCart(productName) {
+    const toast = document.getElementById('toast');
+    const msg = document.getElementById('toastMsg');
+    msg.textContent = productName ? 'Đã thêm "' + productName + '" vào giỏ!' : 'Đã thêm vào giỏ hàng!';
+    toast.style.transform = 'translateX(0)';
+    setTimeout(() => { toast.style.transform = 'translateX(200%)'; }, 2000);
+}
+// Gắn sự kiện cho tất cả nút "Thêm nhanh"
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('button').forEach(btn => {
+        if (btn.textContent.trim().includes('Thêm nhanh')) {
+            btn.addEventListener('click', function() {
+                const card = this.closest('.flex.flex-col') || this.closest('[class*="rounded-2xl"]');
+                const name = card ? (card.querySelector('h3') || {}).textContent : '';
+                addToCart(name ? name.trim() : '');
+            });
+        }
+    });
+});
+</script>
+<script src="assets/js/auth.js"></script>
+<script>
+    function filterProducts(category, btn) {
+        // Update active button styling
+        const buttons = document.querySelectorAll('.category-btn');
+        buttons.forEach(b => {
+            b.classList.remove('bg-primary', 'text-white');
+            b.classList.add('bg-white', 'text-on-surface-variant', 'border', 'border-outline-variant');
+        });
+        btn.classList.add('bg-primary', 'text-white');
+        btn.classList.remove('bg-white', 'text-on-surface-variant', 'border', 'border-outline-variant');
+
+        // Filter products
+        const cards = document.querySelectorAll('.product-card');
+        cards.forEach(card => {
+            if (category === 'all' || card.getAttribute('data-category') === category) {
+                card.style.display = 'flex';
+                // Add a small fade-in animation
+                card.style.opacity = '0';
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transition = 'opacity 0.3s ease';
+                }, 10);
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+</script>
+</body>
+</html>

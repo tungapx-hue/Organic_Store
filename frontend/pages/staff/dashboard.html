@@ -5,73 +5,85 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>Staff Dashboard | MINI MART</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@700;800&family=Manrope:wght@400;600;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
     <style>
         body { font-family: 'Be Vietnam Pro', sans-serif; }
-        .primary-gradient { background: linear-gradient(135deg, #28a745 0%, #006e25 100%); }
-        .staff-card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 110, 37, 0.05); }
     </style>
 </head>
-<body class="bg-[#f8f9fa] text-slate-900 antialiased flex text-sm overflow-x-hidden">
+<body class="bg-slate-50 text-slate-900 antialiased flex text-sm overflow-x-hidden">
 
-    <aside class="fixed left-0 top-0 bottom-0 w-[260px] bg-white border-r border-slate-100 flex flex-col py-8 px-4 z-50">
-        <div class="mb-10 px-4">
-            <span class="text-2xl font-black text-green-700 tracking-tighter uppercase block">MINI MART</span>
-            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Staff Workspace</span>
+    <aside class="sidebar-custom">
+        <div class="sidebar-logo">
+            <span class="material-symbols-outlined">eco</span>
+            <span class="logo-text">MINI MART</span>
         </div>
-        <nav class="flex flex-col gap-1.5">
-            <a href="#" class="flex items-center gap-4 py-3 px-4 bg-green-50 text-green-700 font-bold rounded-xl relative shadow-sm">
-                <div class="absolute left-0 w-1.5 h-6 bg-green-700 rounded-r-full"></div>
-                <span class="material-symbols-outlined">dashboard</span> <span>Tổng quan ca</span>
+        
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link sidebar-link-active">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span>Tổng quan ca</span>
             </a>
-            <a href="pos.html" class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:bg-green-50 hover:text-green-700 rounded-xl transition-all">
-                <span class="material-symbols-outlined">point_of_sale</span> <span class="font-bold">Bán hàng (POS)</span>
+            <a href="pos.html" class="sidebar-link">
+                <span class="material-symbols-outlined">point_of_sale</span>
+                <span>Bán hàng (POS)</span>
             </a>
-            <a href="my-orders.html" class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:bg-green-50 hover:text-green-700 rounded-xl transition-all">
-                <span class="material-symbols-outlined">receipt_long</span> <span class="font-bold">Đơn hàng của tôi</span>
+            <a href="my-orders.html" class="sidebar-link">
+                <span class="material-symbols-outlined">receipt_long</span>
+                <span>Đơn hàng của tôi</span>
             </a>
-            <a href="inventory-check.html" class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:bg-green-50 hover:text-green-700 rounded-xl transition-all">
-                <span class="material-symbols-outlined">inventory_2</span> <span class="font-bold">Kiểm kho nhanh</span>
+            <a href="inventory-check.html" class="sidebar-link">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span>Kiểm kho nhanh</span>
             </a>
         </nav>
         
-        <div class="mt-auto p-4 bg-slate-50 rounded-2xl text-center">
-            <p class="text-[9px] font-bold text-slate-400 uppercase mb-2">Đăng nhập từ 06:00 AM</p>
-            <button class="w-full flex items-center justify-center gap-2 py-3 bg-white text-red-500 font-bold rounded-xl border border-red-50 hover:bg-red-50 transition-all">
-                <span class="material-symbols-outlined text-sm">logout</span> Kết thúc ca làm
-            </button>
+        <div class="mt-auto px-4">
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-center">
+                <p class="text-[10px] font-bold text-emerald-400 uppercase mb-3">Đang trực: Ca Sáng</p>
+                <button onclick="window.location.href='end.html'" class="w-full py-3 bg-rose-500/10 text-rose-400 font-bold rounded-xl border border-rose-500/20 hover:bg-rose-500 hover:text-white transition-all flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-sm">logout</span> 
+                    Kết thúc ca
+                </button>
+            </div>
         </div>
     </aside>
 
     <main class="flex-1 ml-[260px] min-h-screen">
-        <header class="h-16 bg-white/80 backdrop-blur-md border-b border-slate-100 flex items-center justify-between px-8 sticky top-0 z-40 text-xs">
+        <header class="top-header">
             <div class="flex items-center gap-4">
-                <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-full font-bold text-slate-600">
+                <div class="flex items-center gap-2 bg-slate-100 px-4 py-2 rounded-xl font-bold text-slate-600">
                     <span class="material-symbols-outlined text-sm">schedule</span>
                     <span id="liveClock"></span>
                 </div>
             </div>
-            <div class="flex items-center gap-4 text-right font-bold uppercase">
-                <div>
-                    <p class="text-[10px] text-green-700">Đang trực: Ca Sáng</p>
-                    <p class="text-slate-900 leading-none mt-0.5">Nguyễn Văn A</p>
+            
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-3 pr-6 border-r border-slate-100">
+                    <div class="text-right">
+                        <p class="text-[10px] font-bold text-emerald-600 uppercase">Nhân viên ca sáng</p>
+                        <p class="text-sm font-black text-slate-900 leading-none mt-1">Nguyễn Văn A</p>
+                    </div>
+                    <div class="w-11 h-11 rounded-2xl border-2 border-emerald-100 overflow-hidden shadow-sm">
+                        <img class="w-full h-full object-cover" src="https://i.pravatar.cc/150?u=staff1">
+                    </div>
                 </div>
-                <div class="w-10 h-10 rounded-full border-2 border-green-100 overflow-hidden shadow-sm">
-                    <img class="w-full h-full object-cover" src="https://i.pravatar.cc/150?u=staff1">
-                </div>
+                <button class="top-header-btn">
+                    <span class="material-symbols-outlined">settings</span>
+                </button>
             </div>
         </header>
 
-        <section class="p-10 space-y-10">
-            <div class="primary-gradient rounded-[2.5rem] p-10 text-white flex flex-col justify-between min-h-[320px] shadow-2xl shadow-green-900/20 relative overflow-hidden group">
+        <section class="p-10 space-y-10 mt-18">
+            <div class="primary-gradient rounded-[2.5rem] p-10 text-white flex flex-col justify-between min-h-[320px] emerald-shadow relative overflow-hidden group">
                 <div class="relative z-10">
                     <div class="bg-white/20 w-fit px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest mb-6">Hệ thống tính tiền POS</div>
                     <h2 class="text-5xl font-black italic tracking-tighter leading-none">BẮT ĐẦU <br> PHỤC VỤ KHÁCH</h2>
                     <p class="mt-4 text-white/70 max-w-sm font-medium leading-relaxed">Nhấn để mở màn hình quét mã vạch và thanh toán hóa đơn ngay lập tức.</p>
                 </div>
                 
-                <a href="pos.html" class="relative z-10 w-fit mt-8 bg-white text-green-700 px-10 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-xl flex items-center gap-3">
+                <a href="pos.html" class="relative z-10 w-fit mt-8 bg-white text-emerald-700 px-10 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-xl flex items-center gap-3">
                     <span class="material-symbols-outlined">barcode_scanner</span>
                     Vào màn hình POS
                 </a>
@@ -79,73 +91,111 @@
                 <span class="material-symbols-outlined absolute -right-12 -bottom-12 text-[260px] text-white/10 rotate-12 group-hover:rotate-0 transition-all duration-700 pointer-events-none">qr_code_scanner</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white p-6 rounded-[2rem] staff-card-shadow border border-slate-50 flex items-center gap-5">
-                    <div class="w-14 h-14 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center"><span class="material-symbols-outlined text-3xl">shopping_bag</span></div>
-                    <div><p class="text-[10px] text-slate-400 font-bold uppercase">Tổng đơn trong ca</p><p class="text-2xl font-black">28</p></div>
+        <section class="p-10 space-y-8 mt-18">
+            <!-- Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm botanical-shadow">
+                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-3">Tổng doanh thu</p>
+                    <div class="flex items-end gap-2">
+                        <span class="text-3xl font-black italic text-slate-900">4.350K</span>
+                        <span class="text-[10px] font-bold text-[#006e25] mb-1">+12%</span>
+                    </div>
                 </div>
-                <div class="bg-white p-6 rounded-[2rem] staff-card-shadow border border-slate-50 flex items-center gap-5">
-                    <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center"><span class="material-symbols-outlined text-3xl">payments</span></div>
-                    <div><p class="text-[10px] text-slate-400 font-bold uppercase">Doanh thu mặt</p><p class="text-2xl font-black">2.450k</p></div>
+                <div class="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm botanical-shadow">
+                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-3">Số đơn hàng</p>
+                    <div class="flex items-end gap-2">
+                        <span class="text-3xl font-black italic text-slate-900">42</span>
+                        <span class="text-[#006e25]/30 material-symbols-outlined text-xl mb-1">trending_up</span>
+                    </div>
                 </div>
-                <div class="bg-white p-6 rounded-[2rem] staff-card-shadow border border-slate-50 flex items-center gap-5">
-                    <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center"><span class="material-symbols-outlined text-3xl">cancel</span></div>
-                    <div><p class="text-[10px] text-slate-400 font-bold uppercase">Đơn đã hủy</p><p class="text-2xl font-black">02</p></div>
+                <div class="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm botanical-shadow">
+                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-3">Tiền mặt</p>
+                    <div class="flex items-end gap-2">
+                        <span class="text-3xl font-black italic text-slate-900">2.500K</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm botanical-shadow">
+                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-3">Chuyển khoản</p>
+                    <div class="flex items-end gap-2">
+                        <span class="text-3xl font-black italic text-slate-900">1.850K</span>
+                    </div>
                 </div>
             </div>
 
-            <div class="bg-white rounded-[2.5rem] border border-slate-100 shadow-sm overflow-hidden">
-                <div class="px-8 py-6 border-b border-slate-50 flex justify-between items-center">
+            <!-- Recent Orders Table -->
+            <div class="bg-white rounded-[2.5rem] border border-slate-100 shadow-lg botanical-shadow overflow-hidden">
+                <div class="px-8 py-6 border-b border-slate-50 flex justify-between items-center bg-slate-50/50">
                     <h3 class="font-black text-slate-900 uppercase tracking-tight italic">Đơn hàng vừa thực hiện</h3>
-                    <span class="text-[10px] bg-slate-100 px-3 py-1 rounded-full font-bold text-slate-400 uppercase">Hôm nay</span>
+                    <a href="my-orders.html" class="text-[10px] font-black text-[#006e25] uppercase hover:underline decoration-2 underline-offset-4">Xem tất cả</a>
                 </div>
-                <table class="w-full text-left">
-                    <thead class="bg-slate-50/50 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-                        <tr>
-                            <th class="px-8 py-4">Mã hóa đơn</th>
-                            <th class="px-8 py-4">Giờ bán</th>
-                            <th class="px-8 py-4 text-right">Tổng tiền</th>
-                            <th class="px-8 py-4 text-center">Trạng thái</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-50">
-                        <tr class="hover:bg-slate-50/50 transition-all font-medium">
-                            <td class="px-8 py-4 font-bold text-slate-900">#MM-2039</td>
-                            <td class="px-8 py-4 text-slate-400 text-[10px] italic">09:15 AM</td>
-                            <td class="px-8 py-4 text-right font-black text-slate-900">120.000 đ</td>
-                            <td class="px-8 py-4 text-center">
-                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-[9px] font-bold uppercase">Hoàn tất</span>
-                            </td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/50 transition-all font-medium">
-                            <td class="px-8 py-4 font-bold text-slate-900">#MM-2040</td>
-                            <td class="px-8 py-4 text-slate-400 text-[10px] italic">09:42 AM</td>
-                            <td class="px-8 py-4 text-right font-black text-slate-900">54.000 đ</td>
-                            <td class="px-8 py-4 text-center">
-                                <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-[9px] font-bold uppercase animate-pulse">Chờ thanh toán</span>
-                            </td>
-                        </tr>
-                        <tr class="hover:bg-slate-50/50 transition-all font-medium">
-                            <td class="px-8 py-4 font-bold text-slate-900">#MM-2041</td>
-                            <td class="px-8 py-4 text-slate-400 text-[10px] italic">10:05 AM</td>
-                            <td class="px-8 py-4 text-right font-black text-slate-900">85.000 đ</td>
-                            <td class="px-8 py-4 text-center">
-                                <span class="px-3 py-1 bg-red-50 text-red-500 rounded-full text-[9px] font-bold uppercase">Đã hủy</span>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-50/80 text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100">
+                            <tr>
+                                <th class="px-8 py-5">Mã hóa đơn</th>
+                                <th class="px-8 py-5">Giờ bán</th>
+                                <th class="px-8 py-5 text-right">Tổng tiền</th>
+                                <th class="px-8 py-5 text-center">Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentOrdersBody" class="divide-y divide-slate-50">
+                            <!-- Dynamic Recent Orders -->
+                        </tbody>
+                    </table>
+                    <div id="emptyDashboardState" class="hidden p-20 text-center flex flex-col items-center opacity-20">
+                        <span class="material-symbols-outlined text-6xl text-slate-300">receipt_long</span>
+                        <p class="font-bold uppercase tracking-widest mt-4">Chưa có đơn hàng nào</p>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
     <script>
+        function initShift() {
+            if(!localStorage.getItem('SHIFT_START_TIME')) {
+                localStorage.setItem('SHIFT_START_TIME', new Date().toISOString());
+            }
+        }
+
         function updateTime() {
             const now = new Date();
-            document.getElementById('liveClock').innerText = now.toLocaleTimeString('vi-VN') + ' | ' + now.toLocaleDateString('vi-VN');
+            document.getElementById('liveClock').innerText = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         }
+
+        function renderRecentOrders() {
+            const history = JSON.parse(localStorage.getItem('MINI_MART_ORDERS') || '[]');
+            const tbody = document.getElementById('recentOrdersBody');
+            const emptyState = document.getElementById('emptyDashboardState');
+
+            if(history.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            const recent = history.slice(0, 5);
+            
+            tbody.innerHTML = recent.map(order => {
+                const date = new Date(order.timestamp).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+                return `
+                    <tr class="hover:bg-slate-50/50 transition-all font-medium border-l-4 border-l-transparent hover:border-l-[#006e25]">
+                        <td class="px-8 py-5 font-bold text-slate-900">${order.id}</td>
+                        <td class="px-8 py-5 text-slate-400 text-[10px] italic">${date}</td>
+                        <td class="px-8 py-5 text-right font-black text-slate-900">${order.total.toLocaleString()} đ</td>
+                        <td class="px-8 py-5 text-center">
+                            <span class="px-3 py-1 bg-[#006e25]/10 text-[#006e25] rounded-full text-[9px] font-bold uppercase transition-all hover:bg-[#006e25]/20">Hoàn tất</span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
         setInterval(updateTime, 1000);
         updateTime();
+        initShift();
+        renderRecentOrders();
     </script>
 </body>
 </html>

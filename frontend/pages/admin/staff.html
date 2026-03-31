@@ -25,27 +25,33 @@
             <a href="products.html" class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:bg-green-50 hover:text-green-700 rounded-xl transition-all"><span class="material-symbols-outlined">inventory_2</span> <span class="text-sm font-bold">Sản phẩm</span></a>
             <a href="orders.html" class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:bg-green-50 hover:text-green-700 rounded-xl transition-all"><span class="material-symbols-outlined">shopping_cart</span> <span class="text-sm font-bold">Đơn hàng</span></a>
             <a href="promotions.html" class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:bg-green-50 hover:text-green-700 rounded-xl transition-all"><span class="material-symbols-outlined">sell</span> <span class="text-sm font-bold">Khuyến mãi</span></a>
-            <a href="#" class="flex items-center gap-4 py-3 px-4 bg-green-50 text-green-700 font-bold rounded-xl relative shadow-sm"><div class="absolute left-0 w-1.5 h-6 bg-green-700 rounded-r-full"></div><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">badge</span> <span class="text-sm font-bold">Nhân viên</span></a>
+            <a href="staff.html" class="flex items-center gap-4 py-3 px-4 bg-green-50 text-green-700 font-bold rounded-xl relative shadow-sm"><div class="absolute left-0 w-1.5 h-6 bg-green-700 rounded-r-full"></div><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">badge</span> <span class="text-sm font-bold">Nhân viên</span></a>
             <a href="users.html" class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:bg-green-50 hover:text-green-700 rounded-xl transition-all"><span class="material-symbols-outlined">group</span> <span class="text-sm font-bold">Khách hàng</span></a>
         </nav>
     </aside>
 
     <main class="flex-1 ml-[260px] min-h-screen flex flex-col">
         <header class="h-16 bg-white/80 backdrop-blur-md border-b border-slate-100 flex items-center justify-between px-8 sticky top-0 z-40">
-            <div class="flex flex-col">
-                <span class="text-[9px] font-bold text-green-700 uppercase tracking-[0.2em] leading-none">Nhân sự</span>
-                <h2 class="text-lg font-extrabold text-slate-900 tracking-tight">Quản lý Đội ngũ</h2>
+            <div class="relative w-full max-w-md">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 scale-90">search</span>
+                <input type="text" placeholder="Tìm kiếm nhanh..." class="w-full bg-slate-100 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-green-600/20 outline-none">
             </div>
+            
             <div class="flex items-center gap-4">
                 <div class="text-right">
-                    <p class="text-sm font-extrabold text-slate-900 uppercase leading-none">Nga Tú</p>
-                    <p class="text-[9px] text-green-700 font-bold uppercase mt-1">Quản trị viên</p>
+                    <p class="text-sm font-extrabold text-slate-900 leading-none uppercase">Nga Tú</p>
+                    <p class="text-[10px] text-green-700 font-bold uppercase mt-1 tracking-tight">Quản trị viên</p>
                 </div>
                 <div class="w-10 h-10 rounded-full border-2 border-green-100 overflow-hidden shadow-sm">
-                    <img class="w-full h-full object-cover" src="https://static.vecteezy.com/system/resources/previews/007/335/692/original/account-icon-template-vector.jpg">
+                    <img class="w-full h-full object-cover" src="https://static.vecteezy.com/system/resources/previews/007/335/692/original/account-icon-template-vector.jpg" alt="Admin Avatar">
                 </div>
             </div>
         </header>
+        
+        <div class="flex flex-col px-10 pt-8">
+            <span class="text-[9px] font-bold text-green-700 uppercase tracking-[0.2em] leading-none">Nhân sự</span>
+            <h2 class="text-lg font-extrabold text-slate-900 tracking-tight">Quản lý Đội ngũ</h2>
+        </div>
 
         <div class="p-10 space-y-8">
             <div class="grid grid-cols-12 gap-6">

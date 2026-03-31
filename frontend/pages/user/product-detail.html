@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00236f",
+                        "secondary": "#2552ca",
+                        "surface": "#f7f9fb",
+                        "outline": "#757682",
+                    },
+                    fontFamily: {
+                        "headline": ["Lexend"],
+                        "body": ["Inter"],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Robust Icon & CSS Fix (Loaded AFTER Tailwind) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="../../assets/css/user-style.css" />
+    <style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined' !important;
+            font-weight: normal !important;
+            font-style: normal !important;
+            font-size: 24px !important;
+            line-height: 1 !important;
+            display: inline-block !important;
+            white-space: nowrap !important;
+            word-wrap: normal !important;
+            direction: ltr !important;
+            -webkit-font-smoothing: antialiased !important;
+            text-rendering: optimizeLegibility !important;
+            -moz-osx-font-smoothing: grayscale !important;
+            font-feature-settings: 'liga' !important;
+            text-transform: none !important;
+            letter-spacing: normal !important;
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24 !important;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .font-headline { font-family: 'Lexend', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #00236f; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface text-slate-900">
+
+<aside class="flex flex-col h-full py-6 px-4 bg-gradient-to-b from-blue-950 to-blue-900 h-screen w-64 fixed left-0 top-0 z-50">
+    <div class="flex items-center gap-3 px-2 mb-10">
+        <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-lg">
+            <span class="material-symbols-outlined text-[#00236f] text-2xl">redeem</span>
+        </div>
+        <div class="flex flex-col">
+            <span class="text-xl font-bold text-white tracking-tight font-headline leading-none">Mini Mart</span>
+            <span class="text-[10px] text-blue-300/70 uppercase tracking-widest mt-1 font-bold">Hệ thống mua sắm</span>
+        </div>
+    </div>
+
+    <nav class="flex flex-col gap-1">
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="../../index.html">
+            <span class="material-symbols-outlined">home</span>
+            <span class="font-medium text-sm">Trang chủ</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="products.html">
+            <span class="material-symbols-outlined">grid_view</span>
+            <span class="font-medium text-sm">Danh mục</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="explore.html">
+            <span class="material-symbols-outlined">explore</span>
+            <span class="font-medium text-sm">Khám phá</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="coupons.html">
+            <span class="material-symbols-outlined">local_offer</span>
+            <span class="font-medium text-sm">Mã giảm giá</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="orders.html">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span class="font-medium text-sm">Đơn hàng</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="favorite.html">
+            <span class="material-symbols-outlined">favorite</span>
+            <span class="font-medium text-sm">Yêu thích</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="settings.html">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-medium text-sm">Cài đặt</span>
+        </a>
+    </nav>
+
+    <div class="mt-auto p-4 bg-blue-800/30 rounded-2xl border border-white/5" id="sidebar-account-section">
+        <div class="animate-pulse space-y-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-blue-800 rounded-full"></div>
+                <div class="flex-1 h-3 bg-blue-800 rounded"></div>
+            </div>
+            <div class="h-8 bg-blue-800 rounded-xl"></div>
+        </div>
+    </div>
+</aside>
+
+<div class="ml-64">    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md flex items-center justify-between px-8 h-20 w-full shadow-sm">
+        <div class="flex items-center gap-8 flex-1">
+            <!-- Search Bar -->
+            <div class="relative flex-1 max-w-xl">
+                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+                <input class="w-full pl-12 pr-4 py-3 bg-slate-100 border-none rounded-xl focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Tìm kiếm sản phẩm..." type="text">
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-4 ml-4">
+            <button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full relative">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button onclick="window.location.href='../cart.html'" class="p-2 text-slate-600 hover:bg-slate-100 rounded-full relative" data-auth="true">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="absolute top-0 right-0 bg-[#2552ca] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">3</span>
+            </button>
+            <div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+                <div class="text-right hidden sm:block">
+                    <p class="text-xs font-bold text-slate-900 leading-none">Tú Nga</p>
+                    <p class="text-[10px] text-slate-400 mt-1 uppercase font-bold">Thành viên</p>
+                </div>
+                <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/10">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Nga" alt="Avatar">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="p-8">
+        <div class="mb-8 flex items-center gap-2 text-sm text-slate-500">
+            <a href="products.html" class="hover:text-blue-600">Danh mục sản phẩm</a>
+            <span class="material-symbols-outlined text-xs">chevron_right</span>
+            <span class="text-blue-700 font-bold">Sữa Tươi TH True Milk 1L</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div class="lg:col-span-5">
+                <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm sticky top-28">
+                    <img src="https://images.unsplash.com/photo-1550583724-1255818c0533?w=800" class="w-full h-auto object-cover rounded-2xl" alt="Sữa">
+                    <div class="grid grid-cols-4 gap-4 mt-6">
+                        <div class="border-2 border-blue-600 rounded-xl p-1"><img src="https://images.unsplash.com/photo-1550583724-1255818c0533?w=200" class="rounded-lg"></div>
+                        <div class="border border-slate-100 rounded-xl p-1 opacity-60 hover:opacity-100 cursor-pointer transition-all"><img src="https://images.unsplash.com/photo-1563636619-e9107da5a1bb?w=200" class="rounded-lg"></div>
+                        <div class="border border-slate-100 rounded-xl p-1 opacity-60 hover:opacity-100 cursor-pointer transition-all"><img src="https://images.unsplash.com/photo-1628088062854-d187cf06584c?w=200" class="rounded-lg"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+                <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm">
+                    <span class="bg-blue-50 text-blue-700 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Sữa & Chế phẩm sữa</span>
+                    <h1 class="text-3xl font-black text-blue-950 mt-4 leading-tight font-headline">Sữa Tươi Tiệt Trùng Nguyên Chất TH True Milk 1L</h1>
+                    
+                    <div class="flex items-center gap-4 mt-4">
+                        <div class="flex text-yellow-400">
+                            <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">star</span>
+                        </div>
+                        <span class="text-xs text-slate-400 font-bold">(128 đánh giá)</span>
+                        <div class="h-4 w-[1px] bg-slate-200"></div>
+                        <span class="text-xs text-green-600 font-bold uppercase tracking-tight">Đã bán 1.2k</span>
+                        <div class="h-4 w-[1px] bg-slate-200"></div>
+                        <span class="text-xs text-blue-600 font-black uppercase tracking-tight bg-blue-50 px-2 py-0.5 rounded">Mua tháng này: 450+</span>
+                    </div>
+
+                    <div class="flex items-center gap-4 mt-6 p-4 bg-slate-50 rounded-2xl">
+                        <span class="text-4xl font-black text-blue-800">38.500đ</span>
+                        <span class="text-lg text-slate-400 line-through">42.000đ</span>
+                        <span class="bg-red-100 text-red-600 px-2 py-1 rounded-lg text-xs font-bold">Tiết kiệm 10%</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mt-8">
+                        <div class="flex items-center gap-3 p-3 border border-slate-100 rounded-2xl">
+                            <span class="material-symbols-outlined text-blue-600 bg-blue-50 p-2 rounded-xl">schedule</span>
+                            <div>
+                                <p class="text-[10px] text-slate-400 font-bold uppercase">Hạn sử dụng</p>
+                                <p class="text-sm font-bold text-slate-700">06/2026</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 border border-slate-100 rounded-2xl">
+                            <span class="material-symbols-outlined text-blue-600 bg-blue-50 p-2 rounded-xl">brand_family</span>
+                            <div>
+                                <p class="text-[10px] text-slate-400 font-bold uppercase">Thương hiệu</p>
+                                <p class="text-sm font-bold text-slate-700">TH True Milk</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 border border-slate-100 rounded-2xl">
+                            <span class="material-symbols-outlined text-blue-600 bg-blue-50 p-2 rounded-xl">inventory_2</span>
+                            <div>
+                                <p class="text-[10px] text-slate-400 font-bold uppercase">Quy cách</p>
+                                <p class="text-sm font-bold text-slate-700">Hộp 1 Lít</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 border border-slate-100 rounded-2xl">
+                            <span class="material-symbols-outlined text-blue-600 bg-blue-50 p-2 rounded-xl">public</span>
+                            <div>
+                                <p class="text-[10px] text-slate-400 font-bold uppercase">Xuất xứ</p>
+                                <p class="text-sm font-bold text-slate-700">Việt Nam</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 flex items-center gap-6">
+                        <div class="flex items-center bg-slate-100 p-1 rounded-xl">
+                            <button class="w-10 h-10 flex items-center justify-center hover:bg-white rounded-lg transition-all">-</button>
+                            <input type="number" value="1" class="w-12 bg-transparent border-none text-center font-bold">
+                            <button class="w-10 h-10 flex items-center justify-center hover:bg-white rounded-lg transition-all">+</button>
+                        </div>
+                        <div class="flex gap-4 mb-8">
+                            <button class="flex-1 bg-blue-700 text-white font-black py-4 rounded-2xl hover:bg-blue-800 transition-all shadow-lg shadow-blue-700/25 active:scale-95 font-headline uppercase tracking-widest" data-auth="true">Thêm vào giỏ</button>
+                            <button onclick="Auth.toggleFavorite(this, 'apple-01')" class="px-6 bg-slate-50 text-slate-400 border border-slate-100 rounded-2xl hover:bg-white hover:text-red-500 transition-all flex items-center justify-center group/fav" data-auth="true">
+                                <span class="material-symbols-outlined text-2xl group-hover/fav:scale-110 transition-transform">favorite</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm">
+                    <h2 class="text-xl font-black text-blue-950 mb-4 font-headline uppercase tracking-tight">Mô tả sản phẩm</h2>
+                    <div class="text-slate-600 text-sm leading-relaxed space-y-4">
+                        <p>Sữa tươi tiệt trùng TH true MILK Nguyên chất hoàn toàn từ sữa bò tươi sạch của trang trại TH. Sữa cung cấp các vitamin và khoáng chất cần thiết như Vitamin A, D, B1, B2, Canxi, Magie... giúp tăng cường hệ miễn dịch và phát triển chiều cao.</p>
+                        <ul class="list-disc pl-5 space-y-2 text-slate-500">
+                            <li>100% Sữa tươi sạch nguyên chất</li>
+                            <li>Không chất bảo quản, không hương liệu</li>
+                            <li>Giàu Canxi, Vitamin và Khoáng chất</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Reviews Section -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm">
+                    <div class="flex items-center justify-between mb-8">
+                        <div>
+                            <h2 class="text-xl font-black text-blue-950 font-headline uppercase tracking-tight">Bình luận & Đánh giá</h2>
+                            <p class="text-[12px] text-slate-400 font-bold mt-1">128 đánh giá từ người mua thực tế</p>
+                        </div>
+                        <button class="px-6 py-2.5 bg-blue-50 text-blue-700 text-[11px] font-black rounded-xl hover:bg-blue-700 hover:text-white transition-all border border-blue-100 uppercase tracking-widest" data-auth="true">Viết đánh giá</button>
+                    </div>
+
+                    <div class="space-y-8">
+                        <!-- Review 1 -->
+                        <div class="flex gap-4 p-5 bg-slate-50 rounded-2xl border border-white">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" class="w-12 h-12 rounded-2xl bg-white p-1 border border-slate-100" alt="User">
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div>
+                                        <h4 class="text-sm font-black text-blue-950">Hoàng Nam</h4>
+                                        <div class="flex text-yellow-400 mt-1">
+                                            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] text-slate-400 font-bold uppercase">2 ngày trước</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed italic">"Sữa rất thơm ngon, bé nhà mình rất thích. Đóng gói cẩn thận, giao hàng nhanh. Sẽ tiếp tục ủng hộ shop."</p>
+                                <div class="mt-4 flex gap-2">
+                                    <div class="w-16 h-16 rounded-xl overflow-hidden border border-white shadow-sm">
+                                        <img src="https://images.unsplash.com/photo-1550583724-1255818c0533?w=100" class="w-full h-full object-cover">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 2 -->
+                        <div class="flex gap-4 p-5 bg-slate-50 rounded-2xl border border-white">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Linh" class="w-12 h-12 rounded-2xl bg-white p-1 border border-slate-100" alt="User">
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div>
+                                        <h4 class="text-sm font-black text-blue-950">Khánh Linh</h4>
+                                        <div class="flex text-yellow-400 mt-1">
+                                            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 0;">star</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] text-slate-400 font-bold uppercase">1 tuần trước</span>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed italic">"Sản phẩm chất lượng, đúng như mô tả. Hạn sử dụng còn xa, rất yên tâm khi mua tại Mini Mart."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="w-full py-4 mt-8 bg-slate-100 text-slate-400 text-xs font-black rounded-2xl hover:bg-slate-200 hover:text-slate-600 transition-all uppercase tracking-widest border border-dashed border-slate-300">Xem thêm 126 bình luận</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-16">
+            <h2 class="text-2xl font-black text-blue-950 mb-8 font-headline">Sản phẩm tương tự</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-3xl border border-slate-100 p-4 hover:shadow-xl transition-all group">
+                    <div class="h-40 bg-slate-50 rounded-2xl mb-4 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1628088062854-d187cf06584c?w=400" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500">
+                    </div>
+                    <span class="text-[10px] text-blue-600 font-bold uppercase">Sữa tươi</span>
+                    <h4 class="font-bold text-blue-900 mt-1 truncate">Sữa TH ít đường 180ml</h4>
+                    <div class="flex justify-between items-center mt-4">
+                        <span class="font-bold text-blue-700">8.500đ</span>
+                        <button class="p-2 bg-blue-50 text-blue-600 rounded-lg"><span class="material-symbols-outlined">add</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-auto border-t border-slate-100 bg-white px-10 py-5 flex items-center justify-between text-[11px] text-slate-400 font-bold">
+        <span class="text-blue-800 font-extrabold uppercase tracking-widest">MINI MART</span>
+        <div class="flex items-center gap-6">
+            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">mail</span> minimart@email.com</span>
+            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">call</span> +84 28 1234 5678</span>
+        </div>
+    </footer>
+</div>
+<script src="../../assets/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm kho nhanh | MINI MART</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/dashboard.css">
+    <style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased flex text-sm overflow-x-hidden">
+
+    <aside class="sidebar-custom">
+        <div class="sidebar-logo">
+            <span class="material-symbols-outlined">eco</span>
+            <span class="logo-text">MINI MART</span>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="sidebar-link">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span>Tổng quan ca</span>
+            </a>
+            <a href="pos.html" class="sidebar-link">
+                <span class="material-symbols-outlined">point_of_sale</span>
+                <span>Bán hàng (POS)</span>
+            </a>
+            <a href="my-orders.html" class="sidebar-link">
+                <span class="material-symbols-outlined">receipt_long</span>
+                <span>Đơn hàng của tôi</span>
+            </a>
+            <a href="inventory-check.html" class="sidebar-link sidebar-link-active">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span>Kiểm kho nhanh</span>
+            </a>
+        </nav>
+        
+        <div class="mt-auto px-4 pb-8">
+            <div class="p-4 rounded-2xl bg-white/10 border border-white/20 text-center">
+                <p class="text-[10px] font-bold text-emerald-400 uppercase mb-3">Đang trực: Ca Sáng</p>
+                <button onclick="window.location.href='end.html'" class="w-full py-3 bg-white text-[#006e25] font-black rounded-xl shadow-lg flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-sm">logout</span> 
+                    Kết thúc ca
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 ml-[260px] min-h-screen">
+        <header class="top-header">
+            <div class="flex flex-col">
+                <span class="text-[9px] font-bold text-[#006e25] uppercase tracking-[0.2em] leading-none">Quản lý kho hàng</span>
+                <h2 class="text-lg font-extrabold text-slate-900 tracking-tight">Kiểm kho & Nhập hàng</h2>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="relative w-[320px]">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+                    <input id="inventorySearch" onkeyup="renderInventory(this.value)" class="w-full bg-slate-100/50 border-none rounded-full py-2.5 pl-12 pr-6 text-xs focus:ring-1 focus:ring-[#006e25] outline-none transition-all font-bold" placeholder="Tìm tên sản phẩm..." type="text"/>
+                </div>
+            </div>
+        </header>
+
+        <section class="p-10 space-y-10 mt-18">
+            <div id="inventoryContainer" class="space-y-10">
+                <!-- Categories and tables will be rendered here -->
+            </div>
+
+            <div class="pt-10 flex justify-between items-center bg-white p-8 rounded-[2rem] botanical-shadow border border-slate-100">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-[#006e25] flex items-center justify-center">
+                        <span class="material-symbols-outlined">info</span>
+                    </div>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase leading-relaxed max-w-sm">
+                        Lưu ý: Chỉ điều chỉnh ô "Thực tế". Hệ thống tự trừ sau mỗi đơn hàng POS.
+                    </p>
+                </div>
+                <button onclick="saveInventory()" class="bg-[#006e25] hover:bg-[#004d1a] text-white px-10 py-5 rounded-[2rem] font-black text-sm uppercase tracking-widest flex items-center gap-3 shadow-xl shadow-emerald-900/10 hover:scale-[1.02] transition-all group">
+                    Lưu & Cập nhật kho
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">save</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const initialProducts = [
+            { id: "1", name: "Nấm đùi gà baby", category: "Đồ tươi", price: 65000, unit: "khay", system: 45, actual: 45, img: "https://namxanh.vn/wp-content/uploads/2022/08/nam-dui-ga-baby-tuoi-2.jpg", tag: "VietGAP Certified" },
+            { id: "2", name: "Mì Hảo Hảo", category: "Đồ khô", price: 4500, unit: "gói", system: 150, actual: 150, img: "https://storage.googleapis.com/sc_pcm_product/prod/2025/10/24/670863-8934563138165_3.webp", tag: "Acecook VN" },
+            { id: "3", name: "Táo Envy Size L", category: "Đồ tươi", price: 120000, unit: "kg", system: 28, actual: 28, img: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?q=80&w=200", tag: "Fresh Harvest" },
+            { id: "4", name: "Cocacola Lon 330ml", category: "Nước uống", price: 10000, unit: "lon", system: 120, actual: 120, img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=500", tag: "Nước ngọt gas" },
+            { id: "5", name: "Nước khoáng Lavie", category: "Nước uống", price: 6000, unit: "chai", system: 200, actual: 200, img: "https://images.unsplash.com/photo-1616031037011-087000171abe?w=500", tag: "Nước suối" },
+            { id: "10", name: "Sữa tươi TH True Milk", category: "Sữa", price: 32000, unit: "lốc", system: 24, actual: 24, img: "https://cdn.tgdd.vn/Products/Images/2386/81096/bhx/loc-4-hop-sua-tuoi-tiet-trung-th-true-milk-it-duong-180ml-202311021430485906.jpg", tag: "Dung tích 180ml" }
+        ];
+
+        let inventoryItems = [];
+
+        function initInventory() {
+            const saved = localStorage.getItem('MINI_MART_INVENTORY');
+            if(saved && JSON.parse(saved).length > 0) {
+                let parsed = JSON.parse(saved);
+                inventoryItems = parsed.map(p => {
+                    const initP = initialProducts.find(i => i.id === p.id);
+                    return {
+                        ...initP,
+                        ...p,
+                        system: typeof p.system === 'number' ? p.system : (initP ? initP.system : 0),
+                        actual: typeof p.actual === 'number' ? p.actual : (initP ? initP.actual : 0),
+                        unit: p.unit || (initP ? initP.unit : 'cái'),
+                        tag: p.tag || (initP ? initP.tag : '')
+                    };
+                });
+            } else {
+                inventoryItems = [...initialProducts];
+                localStorage.setItem('MINI_MART_INVENTORY', JSON.stringify(inventoryItems));
+            }
+            renderInventory();
+        }
+
+        function renderInventory(searchQuery = "") {
+            const container = document.getElementById('inventoryContainer');
+            const categories = [...new Set(inventoryItems.map(item => item.category))];
+            
+            let html = "";
+            
+            categories.forEach(cat => {
+                const filtered = inventoryItems.filter(item => 
+                    item.category === cat && 
+                    item.name.toLowerCase().includes(searchQuery.toLowerCase())
+                );
+                
+                if(filtered.length === 0) return;
+
+                html += `
+                    <section>
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="w-8 h-[2px] bg-[#006e25]"></span>
+                            <h3 class="text-sm font-bold text-slate-500 uppercase tracking-widest italic">${cat}</h3>
+                        </div>
+                        <div class="bg-white rounded-[2.5rem] botanical-shadow overflow-hidden border border-slate-100">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50/50 border-b border-slate-100">
+                                        <th class="px-8 py-5 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Ảnh</th>
+                                        <th class="px-8 py-5 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Tên sản phẩm</th>
+                                        <th class="px-8 py-5 text-[10px] font-bold text-slate-400 uppercase tracking-widest text-center">ĐVT</th>
+                                        <th class="px-8 py-5 text-[10px] font-bold text-slate-400 uppercase tracking-widest text-center">Hệ thống</th>
+                                        <th class="px-8 py-5 text-[10px] font-bold text-slate-400 uppercase tracking-widest text-right">Thực tế</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-50">
+                                    ${filtered.map(item => `
+                                        <tr class="hover:bg-emerald-50/30 transition-colors">
+                                            <td class="px-8 py-5">
+                                                <img class="w-14 h-14 object-cover rounded-2xl shadow-sm border border-slate-100" src="${item.img}" alt="${item.name}">
+                                            </td>
+                                            <td class="px-8 py-5">
+                                                <p class="font-bold text-slate-900 italic">${item.name}</p>
+                                                <p class="text-[9px] text-[#006e25] font-black uppercase">${item.tag}</p>
+                                            </td>
+                                            <td class="px-8 py-5 text-center font-bold text-slate-400 text-[10px] uppercase">${item.unit}</td>
+                                            <td class="px-8 py-5 text-center">
+                                                <span class="font-black text-slate-900 text-lg italic">${item.system}</span>
+                                            </td>
+                                            <td class="px-8 py-5">
+                                                <div class="flex justify-end">
+                                                    <input onchange="updateValue('${item.id}', 'actual', this.value)" class="w-24 bg-slate-50 border-none rounded-xl text-right font-black text-[#006e25] py-3 px-4 focus:ring-1 focus:ring-[#006e25] outline-none transition-all tabular-nums text-lg italic" type="number" value="${item.actual}"/>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                `;
+            });
+
+            if(!html) {
+                html = `<div class="p-20 text-center opacity-20 flex flex-col items-center">
+                    <span class="material-symbols-outlined text-6xl">inventory_2</span>
+                    <p class="font-bold uppercase tracking-widest mt-4">Không tìm thấy sản phẩm</p>
+                </div>`;
+            }
+            
+            container.innerHTML = html;
+        }
+
+        function updateValue(id, field, value) {
+            const item = inventoryItems.find(i => i.id === id);
+            if(item) {
+                item[field] = parseInt(value) || 0;
+            }
+        }
+
+        function saveInventory() {
+            localStorage.setItem('MINI_MART_INVENTORY', JSON.stringify(inventoryItems));
+            alert('Đã cập nhật dữ liệu kho thành công!');
+        }
+
+        initInventory();
+    </script>
+</body>
+</html>

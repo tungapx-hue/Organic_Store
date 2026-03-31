@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Khám phá - Mini Mart</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00236f",
+                        "secondary": "#2552ca",
+                        "surface": "#f7f9fb",
+                        "outline": "#757682",
+                        "success": "#15803d",
+                        "warning": "#b45309"
+                    },
+                    fontFamily: {
+                        "headline": ["Lexend"],
+                        "body": ["Inter"],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Robust Icon & CSS Fix (Loaded AFTER Tailwind) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="../../assets/css/user-style.css" />
+    <style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined' !important;
+            font-weight: normal !important;
+            font-style: normal !important;
+            font-size: 24px !important;
+            line-height: 1 !important;
+            display: inline-block !important;
+            white-space: nowrap !important;
+            word-wrap: normal !important;
+            direction: ltr !important;
+            -webkit-font-smoothing: antialiased !important;
+            text-rendering: optimizeLegibility !important;
+            -moz-osx-font-smoothing: grayscale !important;
+            font-feature-settings: 'liga' !important;
+            text-transform: none !important;
+            letter-spacing: normal !important;
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24 !important;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .font-headline { font-family: 'Lexend', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #00236f; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface text-slate-900">
+
+<aside class="flex flex-col h-full py-6 px-4 bg-gradient-to-b from-blue-950 to-blue-900 h-screen w-64 fixed left-0 top-0 z-50">
+    <div class="flex items-center gap-3 px-2 mb-10">
+        <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-lg">
+            <span class="material-symbols-outlined text-[#00236f] text-2xl">redeem</span>
+        </div>
+        <div class="flex flex-col">
+            <span class="text-xl font-bold text-white tracking-tight font-headline leading-none">Mini Mart</span>
+            <span class="text-[10px] text-blue-300/70 uppercase tracking-widest mt-1 font-bold">Hệ thống mua sắm</span>
+        </div>
+    </div>
+
+    <nav class="flex flex-col gap-1">
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="../../index.html">
+            <span class="material-symbols-outlined">home</span>
+            <span class="font-medium text-sm">Trang chủ</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="products.html">
+            <span class="material-symbols-outlined">grid_view</span>
+            <span class="font-medium text-sm">Danh mục</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-white bg-blue-800 font-bold shadow-lg" href="explore.html">
+            <span class="material-symbols-outlined">explore</span>
+            <span class="font-medium text-sm">Khám phá</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="coupons.html">
+            <span class="material-symbols-outlined">local_offer</span>
+            <span class="font-medium text-sm">Mã giảm giá</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="orders.html">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span class="font-medium text-sm">Đơn hàng</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="favorite.html" data-auth="true">
+            <span class="material-symbols-outlined">favorite</span>
+            <span class="font-medium text-sm">Yêu thích</span>
+        </a>
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="settings.html">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-medium text-sm">Cài đặt</span>
+        </a>
+    </nav>
+
+    <div class="mt-auto p-4 bg-blue-800/30 rounded-2xl border border-white/5" id="sidebar-account-section">
+        <div class="animate-pulse space-y-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-blue-800 rounded-full"></div>
+                <div class="flex-1 h-3 bg-blue-800 rounded"></div>
+            </div>
+            <div class="h-8 bg-blue-800 rounded-xl"></div>
+        </div>
+    </div>
+</aside>
+
+<div class="ml-64 flex flex-col min-h-screen">
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md flex items-center justify-between px-8 h-20 w-full shadow-sm">
+        <div class="flex items-center gap-8 flex-1">
+            <!-- Search Bar -->
+            <div class="relative flex-1 max-w-xl">
+                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+                <input class="w-full pl-12 pr-4 py-3 bg-slate-100 border-none rounded-xl focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Tìm kiếm sản phẩm..." type="text">
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-4 ml-4">
+            <button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full relative">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <button onclick="window.location.href='../cart.html'" class="p-2 text-slate-600 hover:bg-slate-100 rounded-full relative">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="absolute top-0 right-0 bg-[#2552ca] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">3</span>
+            </button>
+            <div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+                <div class="text-right hidden sm:block">
+                    <p class="text-xs font-bold text-slate-900 leading-none">Tú Nga</p>
+                    <p class="text-[10px] text-slate-400 mt-1 uppercase font-bold">Thành viên</p>
+                </div>
+                <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/10">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Nga" alt="Avatar">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="px-8 py-8 flex-1">
+        <!-- Header Section -->
+        <section class="mb-12">
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mb-2 font-headline">Tin tức & Blog</h2>
+                    <p class="text-slate-500">Cập nhật mẹo vặt cuộc sống và cảm hứng nấu ăn mỗi ngày.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button class="px-4 py-2 bg-white text-slate-500 font-semibold rounded-full text-sm border border-slate-200 hover:bg-slate-50 transition-all">Tất cả</button>
+                    <button class="px-4 py-2 bg-blue-700 text-white font-semibold rounded-full text-sm shadow-sm">Mẹo vặt</button>
+                    <button class="px-4 py-2 bg-white text-slate-500 font-semibold rounded-full text-sm border border-slate-200 hover:bg-slate-50 transition-all">Công thức</button>
+                    <button class="px-4 py-2 bg-white text-slate-500 font-semibold rounded-full text-sm border border-slate-200 hover:bg-slate-50 transition-all">Khuyến mãi</button>
+                </div>
+            </div>
+            <!-- Featured Post -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 relative h-[450px] rounded-2xl overflow-hidden group">
+                    <img alt="Featured blog" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKw9JeXZBh82IakGHGU4fhtIAwnR3bnQs0rmNHOSBTBW5ERqtX9215nfv5alY4XmqEmknO8sB1vUGYqK29KENwi_fkbFQJyG6q5tvNafEZMtwOZtVA3sJA07G15rW5ZrDSWwcYrbQv7OceBbbSXULhhWkdgdrnOiNNjsZ9yz54B1jEcp1AgWsis-FpE8WvxK4JgFWke_C20MwcFvRDWq-H6DCF3btSiOlOXnEJKAAvpPvKnBwH0U-RizgnJkC6ktTCVQ4m9NrWXF80"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-10 max-w-2xl">
+                        <span class="bg-blue-600 text-white px-3 py-1 rounded-md text-[11px] font-bold uppercase tracking-widest mb-4 inline-block">Tiêu điểm tuần</span>
+                        <h3 class="text-3xl font-bold text-white mb-4 leading-tight font-headline">10 Bí quyết giữ gian bếp luôn ngăn nắp và sạch sẽ như mới</h3>
+                        <p class="text-white/80 mb-6 line-clamp-2">Khám phá những phương pháp sắp xếp thông minh giúp bạn tối ưu không gian bếp và tiết kiệm thời gian dọn dẹp mỗi ngày.</p>
+                        <button class="flex items-center gap-2 text-white font-semibold group-hover:gap-4 transition-all">
+                            Đọc bài viết
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between h-full">
+                        <div>
+                            <span class="text-blue-600 text-[11px] uppercase tracking-widest mb-3 block font-bold">Khuyến mãi</span>
+                            <h4 class="text-lg font-bold mb-2 font-headline">Ưu đãi cuối tuần: Giảm giá 30% các mặt hàng gia dụng</h4>
+                            <p class="text-slate-500 text-sm line-clamp-2">Đừng bỏ lỡ cơ hội sở hữu những thiết bị nhà bếp cao cấp với mức giá cực kỳ ưu đãi...</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center">
+                            <span class="text-[11px] text-slate-400">24 THÁNG 5, 2024</span>
+                            <a class="text-blue-600 text-sm font-bold" href="#">Xem thêm</a>
+                        </div>
+                    </div>
+                    <div class="bg-blue-700 text-white p-6 rounded-2xl flex flex-col justify-between h-full">
+                        <div>
+                            <span class="text-white/70 text-[11px] uppercase tracking-widest mb-3 block font-bold">Mẹo nấu ăn</span>
+                            <h4 class="text-lg font-bold mb-2 text-white font-headline">Cách ướp thịt bò mềm ngon chuẩn vị nhà hàng</h4>
+                            <p class="text-white/80 text-sm line-clamp-2">Chỉ với vài nguyên liệu đơn giản sẵn có trong tủ lạnh, bạn có thể tạo nên món bò cực phẩm...</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-white/20 flex justify-between items-center">
+                            <span class="text-[11px] text-white/70">22 THÁNG 5, 2024</span>
+                            <a class="bg-white text-blue-700 px-4 py-1.5 rounded-lg text-xs font-bold" href="#">Đọc ngay</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Blog Grid Section -->
+        <section>
+            <div class="flex items-center justify-between mb-8">
+                <h3 class="text-2xl font-bold font-headline">Bài viết mới nhất</h3>
+                <div class="h-px flex-1 bg-slate-200 mx-8"></div>
+                <div class="flex gap-4">
+                    <button class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-slate-50 transition-all">
+                        <span class="material-symbols-outlined">chevron_left</span>
+                    </button>
+                    <button class="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-slate-50 transition-all">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-shadow group">
+                    <div class="relative h-56 overflow-hidden">
+                        <img alt="Blog post" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFqrseUVLAkKHXoFdXYLBe4KRytSKUShtT8zrUNRLq_dnksZCNGreZHNDiXuzjrXZvWIAtjO_hw1jzLz0Z3xoUaOziJe8hSWORh8PE64g83oiF0HYns33ioFj3nGnCK9dQHvGYXsDwcIVTfmHEGdXZcOK0Y1kxLkcbzHB6Bef0Rjo4JXbVsiFYa5WZngX5lji8hlw3GcBYaABfXyGJRJX6a3BhZpoh-twf0IEie6GExR67S-xiF65lASETtsCHi1DGVCI7MCqaG39X"/>
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded text-[11px] font-bold uppercase text-slate-700">Công thức</div>
+                        <button class="absolute top-4 right-4 w-8 h-8 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-slate-400 hover:text-red-500 transition-colors" data-auth="true">
+                            <span class="material-symbols-outlined text-sm">favorite</span>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <time class="text-[11px] text-slate-400 tracking-wider uppercase mb-3 block font-bold">20 Tháng 5, 2024</time>
+                        <h4 class="text-xl font-bold mb-3 group-hover:text-blue-600 transition-colors font-headline">Salad cầu vồng: Bữa trưa lành mạnh cho dân văn phòng</h4>
+                        <p class="text-slate-500 text-sm mb-6 line-clamp-3">Công thức nhanh gọn, đầy đủ dinh dưỡng giúp bạn duy trì năng lượng suốt buổi chiều làm việc căng thẳng...</p>
+                        <a class="inline-flex items-center gap-2 text-blue-600 text-sm font-extrabold uppercase tracking-widest border-b-2 border-transparent hover:border-blue-600 pb-1 transition-all" href="#">
+                            Đọc tiếp
+                            <span class="material-symbols-outlined text-sm">arrow_outward</span>
+                        </a>
+                    </div>
+                </article>
+                <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-shadow group">
+                    <div class="relative h-56 overflow-hidden">
+                        <img alt="Blog post" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8SOPZDl5OYMJuQDX6LGWr9f8cUQb-oHg3-HTP4INXaxpqaIMXq-j_ll1Iy0K3ztG8SYT4U0Rruw6o94r3q7dRAuS-QlyayswTsISW9YMW-V3fI9YJoYVOUWbsxeae7HTtY4hZrqavs13CmXdwf42Utra-d40hF2GIGAjOvRZJadzBCofinV5bp9q5hCHZPvIWnPAzbcnVmI2eB2OoaxoKmHFYCfl8TZjONnYeCQ8RVFcNrLs_lm92KSGM7X2nV88JN5sDfFqqRykB"/>
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded text-[11px] font-bold uppercase text-slate-700">Mẹo vặt</div>
+                        <button class="absolute top-4 right-4 w-8 h-8 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-slate-400 hover:text-red-500 transition-colors" data-auth="true">
+                            <span class="material-symbols-outlined text-sm">favorite</span>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <time class="text-[11px] text-slate-400 tracking-wider uppercase mb-3 block font-bold">18 Tháng 5, 2024</time>
+                        <h4 class="text-xl font-bold mb-3 group-hover:text-blue-600 transition-colors font-headline">Làm sao để quần áo luôn thơm tho mà không cần nước xả?</h4>
+                        <p class="text-slate-500 text-sm mb-6 line-clamp-3">Những mẹo tự nhiên cực kỳ an toàn cho da nhạy cảm mà vẫn mang lại hương thơm bền lâu cho trang phục của cả gia đình...</p>
+                        <a class="inline-flex items-center gap-2 text-blue-600 text-sm font-extrabold uppercase tracking-widest border-b-2 border-transparent hover:border-blue-600 pb-1 transition-all" href="#">
+                            Đọc tiếp
+                            <span class="material-symbols-outlined text-sm">arrow_outward</span>
+                        </a>
+                    </div>
+                </article>
+                <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md transition-shadow group">
+                    <div class="relative h-56 overflow-hidden">
+                        <img alt="Blog post" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD46Yd_R_-oKUs0Mk23TcixC_KH673kLYlFQT1wqFjk-IX6-ZMn5LCGPxegcm4OWtfd4oftRPybA75GI7bzivKugy0fRLhZyyo-eUMEDdSYOufAuygi7Yyvqg9PNlK55DD07qqeT5dhnowBwQxdRJmuKk_18XtGVvmz1urSUxAXwUllz29l964d6M9fTsLDA_1RUOaGko5tuUQPdmHI6Ss5jiWmvoipGDnGIFReqOCVD5EPsej1WN91ujAunq9beGaziDxh2yWGQKXy"/>
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded text-[11px] font-bold uppercase text-slate-700">Công nghệ</div>
+                        <button class="absolute top-4 right-4 w-8 h-8 bg-white/90 backdrop-blur rounded-full flex items-center justify-center text-slate-400 hover:text-red-500 transition-colors" data-auth="true">
+                            <span class="material-symbols-outlined text-sm">favorite</span>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <time class="text-[11px] text-slate-400 tracking-wider uppercase mb-3 block font-bold">15 Tháng 5, 2024</time>
+                        <h4 class="text-xl font-bold mb-3 group-hover:text-blue-600 transition-colors font-headline">Thiết bị thông minh: Nâng tầm trải nghiệm sống hiện đại</h4>
+                        <p class="text-slate-500 text-sm mb-6 line-clamp-3">Top 5 món đồ công nghệ không thể thiếu trong năm 2024 giúp bạn quản lý ngôi nhà chỉ bằng một cú chạm tay...</p>
+                        <a class="inline-flex items-center gap-2 text-blue-600 text-sm font-extrabold uppercase tracking-widest border-b-2 border-transparent hover:border-blue-600 pb-1 transition-all" href="#">
+                            Đọc tiếp
+                            <span class="material-symbols-outlined text-sm">arrow_outward</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <!-- Newsletter Section -->
+        <section class="mt-16 bg-blue-700 rounded-[2rem] p-12 relative overflow-hidden">
+            <div class="relative z-10 flex flex-col md:flex-row items-center gap-10">
+                <div class="flex-1">
+                    <h3 class="text-3xl font-extrabold text-white mb-4 font-headline">Đăng ký nhận bản tin</h3>
+                    <p class="text-white/80 text-lg">Nhận ngay 10 công thức nấu ăn độc quyền và thông tin khuyến mãi sớm nhất từ Mini Mart.</p>
+                </div>
+                <div class="flex-1 w-full">
+                    <form class="flex gap-2">
+                        <input class="flex-1 bg-white/10 border border-white/20 rounded-xl px-6 py-4 text-white placeholder:text-white/50 focus:ring-2 focus:ring-white/30 outline-none" placeholder="Địa chỉ email của bạn" type="email"/>
+                        <button class="bg-white text-blue-700 px-8 py-4 rounded-xl font-bold hover:bg-blue-50 transition-colors" type="submit">Đăng ký</button>
+                    </form>
+                    <p class="text-white/50 text-xs mt-4">Chúng tôi tôn trọng quyền riêng tư của bạn. Không bao giờ spam.</p>
+                </div>
+            </div>
+            <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
+            <div class="absolute -top-12 -left-12 w-48 h-48 bg-white/5 rounded-full blur-2xl"></div>
+        </section>
+    </main>
+
+    <footer class="mt-auto border-t border-slate-100 bg-white px-10 py-5 flex items-center justify-between text-[11px] text-slate-400 font-bold">
+        <span class="text-blue-800 font-extrabold uppercase tracking-widest">MINI MART</span>
+        <div class="flex items-center gap-6">
+            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">mail</span> minimart@email.com</span>
+            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">call</span> +84 28 1234 5678</span>
+        </div>
+    </footer>
+</div>
+<script src="../../assets/js/auth.js"></script>
+</body>
+</html>
