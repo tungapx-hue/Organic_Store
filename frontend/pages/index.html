@@ -116,27 +116,27 @@
             <span class="material-symbols-outlined">home</span>
             <span class="font-medium text-sm">Trang chủ</span>
         </a>
-        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="pages/user/products.html">
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="user/products.html">
             <span class="material-symbols-outlined">grid_view</span>
             <span class="font-medium text-sm">Danh mục</span>
         </a>
-        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="pages/user/explore.html">
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="user/explore.html">
             <span class="material-symbols-outlined">explore</span>
             <span class="font-medium text-sm">Khám phá</span>
         </a>
-        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="pages/user/coupons.html" data-auth="true">
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="user/coupons.html" data-auth="true">
             <span class="material-symbols-outlined">local_offer</span>
             <span class="font-medium text-sm">Mã giảm giá</span>
         </a>
-        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="pages/user/orders.html" data-auth="true">
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="user/orders.html" data-auth="true">
             <span class="material-symbols-outlined">receipt_long</span>
             <span class="font-medium text-sm">Đơn hàng</span>
         </a>
-        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="pages/user/favorite.html" data-auth="true">
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="user/favorite.html" data-auth="true">
             <span class="material-symbols-outlined">favorite</span>
             <span class="font-medium text-sm">Yêu thích</span>
         </a>
-        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="pages/user/settings.html" data-auth="true">
+        <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="user/settings.html" data-auth="true">
             <span class="material-symbols-outlined">settings</span>
             <span class="font-medium text-sm">Cài đặt</span>
         </a>
@@ -169,9 +169,9 @@
         <button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full relative">
             <span class="material-symbols-outlined">notifications</span>
         </button>
-        <button onclick="window.location.href='pages/cart.html'" class="p-2 text-slate-600 hover:bg-slate-100 rounded-full relative" data-auth="true">
+        <button class="p-2 text-slate-600 hover:bg-slate-100 rounded-full relative" data-auth="true" data-auth-href="cart.html">
             <span class="material-symbols-outlined">shopping_cart</span>
-            <span class="absolute top-0 right-0 bg-[#2552ca] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">12</span>
+            <span class="absolute top-0 right-0 bg-[#2552ca] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center" id="cart-count">0</span>
         </button>
         <div class="flex items-center gap-3 pl-4 border-l border-slate-200">
             <div class="text-right hidden sm:block">
@@ -210,7 +210,7 @@
 <span class="bg-tertiary-container text-on-tertiary-container px-3 py-1 rounded-full text-xs font-bold w-fit mb-4" style="">GIẢM ĐẾN 30%</span>
 <h3 class="text-3xl font-extrabold font-headline mb-2 leading-tight" style="">Cuối tuần rực rỡ<br>Sắm sửa thả ga</h3>
 <p class="text-blue-100 mb-6 max-w-xs" style="">Ưu đãi độc quyền cho khách hàng thân thiết tại Mini Mart.</p>
-<button class="bg-white text-primary px-6 py-2.5 rounded-xl font-bold w-fit active:scale-95 transition-transform" style="">Mua ngay</button>
+<button class="bg-white text-primary px-6 py-2.5 rounded-xl font-bold w-fit active:scale-95 transition-transform" onclick="Auth && Auth.isLoggedIn() ? window.location.href='user/products.html' : Auth.redirectToLogin()" style="">Mua ngay</button>
 </div>
 </div>
 <div class="bg-secondary-fixed text-on-secondary-fixed-variant p-8 rounded-2xl flex flex-col justify-between relative overflow-hidden">
@@ -259,7 +259,7 @@
                     <p class="text-[11px] text-slate-400 mb-4 uppercase font-bold tracking-wider">Trái cây nhập khẩu</p>
                     <div class="flex items-center justify-between">
                         <span class="text-lg font-black text-blue-700">65.000đ</span>
-                        <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation();">MUA NGAY</button>
+                        <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation(); buyNow('Táo đỏ Organic');">MUA NGAY</button>
                     </div>
                 </div>
             </div>
@@ -285,7 +285,7 @@
         <p class="text-[11px] text-slate-400 mb-4 uppercase font-bold tracking-wider">Kem</p>
         <div class="flex items-center justify-between">
             <span class="text-lg font-black text-blue-700">15.000đ</span>
-            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation();">MUA NGAY</button>
+            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation(); buyNow('Kem Vinamilk Socola 400ml');">MUA NGAY</button>
         </div>
     </div>
 </div>
@@ -311,7 +311,7 @@
         <p class="text-[11px] text-slate-400 mb-4 uppercase font-bold tracking-wider">Nước giải khát</p>
         <div class="flex items-center justify-between">
             <span class="text-lg font-black text-blue-700">6.000đ</span>
-            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation();">MUA NGAY</button>
+            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation(); buyNow('Nước khoáng Lavie 500ml');">MUA NGAY</button>
         </div>
     </div>
 </div>
@@ -337,7 +337,7 @@
         <p class="text-[11px] text-slate-400 mb-4 uppercase font-bold tracking-wider">Mì gói</p>
         <div class="flex items-center justify-between">
             <span class="text-lg font-black text-blue-700">4.500đ</span>
-            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation();">MUA NGAY</button>
+            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation(); buyNow('Mì Hảo Hảo Tôm Chua Cay');">MUA NGAY</button>
         </div>
     </div>
 </div>
@@ -363,7 +363,7 @@
         <p class="text-[11px] text-slate-400 mb-4 uppercase font-bold tracking-wider">Bánh kẹo</p>
         <div class="flex items-center justify-between">
             <span class="text-lg font-black text-blue-700">12.000đ</span>
-            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation();">MUA NGAY</button>
+            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation(); buyNow('Kẹo dẻo Oishi Trái cây mix');">MUA NGAY</button>
         </div>
     </div>
 </div>
@@ -411,7 +411,7 @@
         <p class="text-[11px] text-slate-400 mb-4 uppercase font-bold tracking-wider">Bánh kẹo</p>
         <div class="flex items-center justify-between">
             <span class="text-lg font-black text-blue-700">18.500đ</span>
-            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation();">MUA NGAY</button>
+            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation(); buyNow('Bánh KitKat Socola 4 Thanh');">MUA NGAY</button>
         </div>
     </div>
 </div>
@@ -433,7 +433,7 @@
         <p class="text-[11px] text-slate-400 mb-4 uppercase font-bold tracking-wider">Nước giải khát</p>
         <div class="flex items-center justify-between">
             <span class="text-lg font-black text-blue-700">10.000đ</span>
-            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation();">MUA NGAY</button>
+            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation(); buyNow('Coca-Cola Lon 330ml');">MUA NGAY</button>
         </div>
     </div>
 </div>
@@ -455,7 +455,7 @@
         <p class="text-[11px] text-slate-400 mb-4 uppercase font-bold tracking-wider">Bánh kẹo</p>
         <div class="flex items-center justify-between">
             <span class="text-lg font-black text-blue-700">14.000đ</span>
-            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation();">MUA NGAY</button>
+            <button class="px-4 py-2 bg-slate-50 text-blue-800 text-[10px] font-black rounded-lg hover:bg-blue-800 hover:text-white transition-all uppercase tracking-widest" data-auth="true" onclick="event.stopPropagation(); buyNow('Snack Khoai Tây Lay\'s Tự Nhiên');">MUA NGAY</button>
         </div>
     </div>
 </div>
@@ -475,27 +475,27 @@
 </main>
 <!-- BottomNavBar (Mobile Shell) -->
 <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_10px_rgba(0,0,0,0.05)] flex justify-around items-center py-3 pb-safe">
-<a class="flex flex-col items-center text-[#2552ca] dark:text-blue-400 font-bold" href="#" style="">
-<span class="material-symbols-outlined" data-icon="storefront" style="">storefront</span>
-<span class="text-[10px] uppercase tracking-wider font-body mt-1" style="">Cửa hàng</span>
+<a class="flex flex-col items-center text-[#2552ca] dark:text-blue-400 font-bold" href="index.html">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="text-[10px] uppercase tracking-wider font-body mt-1">Trang chủ</span>
 </a>
-<a class="flex flex-col items-center text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg p-1 transition-all" href="#" style="">
-<span class="material-symbols-outlined" data-icon="search" style="">search</span>
-<span class="text-[10px] uppercase tracking-wider font-body mt-1" style="">Tìm kiếm</span>
+<a class="flex flex-col items-center text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg p-1 transition-all" href="user/products.html">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="text-[10px] uppercase tracking-wider font-body mt-1">Tìm kiếm</span>
 </a>
-<a class="flex flex-col items-center text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg p-1 transition-all" href="#" style="">
-<span class="material-symbols-outlined" data-icon="receipt_long" style="">receipt_long</span>
-<span class="text-[10px] uppercase tracking-wider font-body mt-1" style="">Đơn hàng</span>
+<a class="flex flex-col items-center text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg p-1 transition-all" href="user/orders.html" data-auth="true">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-[10px] uppercase tracking-wider font-body mt-1">Đơn hàng</span>
 </a>
-<a class="flex flex-col items-center text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg p-1 transition-all" href="#" style="">
-<span class="material-symbols-outlined" data-icon="shopping_cart" style="">shopping_cart</span>
-<span class="text-[10px] uppercase tracking-wider font-body mt-1" style="">Giỏ hàng</span>
+<a class="flex flex-col items-center text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg p-1 transition-all" href="cart.html" data-auth="true">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="text-[10px] uppercase tracking-wider font-body mt-1">Giỏ hàng</span>
 </a>
 </nav>
 <!-- Floating Action Button (Cart Quick View) -->
-<button class="fixed bottom-24 right-6 md:bottom-8 md:right-8 w-14 h-14 bg-secondary text-white rounded-full shadow-2xl flex items-center justify-center group z-40 active:scale-90 transition-transform" style="">
+<button class="fixed bottom-24 right-6 md:bottom-8 md:right-8 w-14 h-14 bg-secondary text-white rounded-full shadow-2xl flex items-center justify-center group z-40 active:scale-90 transition-transform" data-auth="true" data-auth-href="cart.html" style="">
 <span class="material-symbols-outlined text-2xl" data-icon="shopping_basket" style="">shopping_basket</span>
-<span class="absolute -top-1 -right-1 bg-tertiary-container text-white text-[10px] font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-surface" style="">12</span>
+<span class="absolute -top-1 -right-1 bg-tertiary-container text-white text-[10px] font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-surface" id="cart-fab-count" style="">0</span>
 </button>
 
 <!-- Toast Notification -->
@@ -505,22 +505,61 @@
 </div>
 
 <script>
+// ── Auth-aware Cart & Buy Now Functions ──────────────────────
 function addToCart(productName) {
+    // Auth guard: if not logged in, redirect to login
+    if (typeof Auth !== 'undefined' && !Auth.isLoggedIn()) {
+        Auth.redirectToLogin();
+        return;
+    }
+    // Update cart count in localStorage
+    let cart = JSON.parse(localStorage.getItem('mini_mart_cart') || '[]');
+    const existing = cart.find(i => i.name === productName);
+    if (existing) {
+        existing.qty = (existing.qty || 1) + 1;
+    } else {
+        cart.push({ name: productName, qty: 1 });
+    }
+    localStorage.setItem('mini_mart_cart', JSON.stringify(cart));
+    updateCartCount();
+
+    // Show success toast
     const toast = document.getElementById('toast');
     const msg = document.getElementById('toastMsg');
     msg.textContent = productName ? 'Đã thêm "' + productName + '" vào giỏ!' : 'Đã thêm vào giỏ hàng!';
     toast.style.transform = 'translateX(0)';
     setTimeout(() => { toast.style.transform = 'translateX(200%)'; }, 2000);
 }
-// Gắn sự kiện cho tất cả nút "Thêm nhanh"
+
+function buyNow(productName) {
+    // Auth guard: if not logged in, redirect to login
+    if (typeof Auth !== 'undefined' && !Auth.isLoggedIn()) {
+        Auth.redirectToLogin();
+        return;
+    }
+    // Add to cart then go to checkout
+    addToCart(productName);
+    setTimeout(() => { window.location.href = 'user/checkout.html'; }, 300);
+}
+
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('mini_mart_cart') || '[]');
+    const total = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+    const badges = document.querySelectorAll('#cart-count, #cart-fab-count');
+    badges.forEach(b => b.textContent = total > 0 ? total : '0');
+}
+
 document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('button').forEach(btn => {
-        if (btn.textContent.trim().includes('Thêm nhanh')) {
-            btn.addEventListener('click', function() {
-                const card = this.closest('.flex.flex-col') || this.closest('[class*="rounded-2xl"]');
-                const name = card ? (card.querySelector('h3') || {}).textContent : '';
-                addToCart(name ? name.trim() : '');
-            });
+    updateCartCount();
+
+    // Handle data-auth-href: redirect to href after auth check
+    document.addEventListener('click', function(e) {
+        const btn = e.target.closest('[data-auth-href]');
+        if (btn) {
+            if (typeof Auth !== 'undefined' && Auth.isLoggedIn()) {
+                window.location.href = btn.dataset.authHref;
+            }
+            // If not logged in, the global auth listener handles it
         }
     });
 });

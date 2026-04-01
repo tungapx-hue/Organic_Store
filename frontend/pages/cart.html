@@ -50,7 +50,9 @@
         ::-webkit-scrollbar-thumb { background: #00236f; border-radius: 10px; }
     </style>
 </head>
-<body class="bg-surface text-slate-900 antialiased">    <aside class="flex flex-col h-full py-6 px-4 bg-gradient-to-b from-blue-950 to-blue-900 h-screen w-64 fixed left-0 top-0 z-50">
+<body class="bg-surface text-slate-900 antialiased">
+    <!-- SideNavBar (Desktop Shell) -->
+    <aside class="hidden md:flex flex-col fixed h-screen left-0 top-0 w-64 bg-gradient-to-b from-[#0c1a3e] to-[#00236f] z-50 text-white shadow-2xl py-6 px-4">
         <div class="flex items-center gap-3 px-2 mb-10">
             <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-lg">
                 <span class="material-symbols-outlined text-[#00236f] text-2xl">redeem</span>
@@ -62,31 +64,31 @@
         </div>
 
         <nav class="flex flex-col gap-1">
-            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="../index.html">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="index.html">
                 <span class="material-symbols-outlined">home</span>
                 <span class="font-medium text-sm">Trang chủ</span>
             </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="products.html">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="user/products.html">
                 <span class="material-symbols-outlined">grid_view</span>
                 <span class="font-medium text-sm">Danh mục</span>
             </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="explore.html">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="user/explore.html">
                 <span class="material-symbols-outlined">explore</span>
                 <span class="font-medium text-sm">Khám phá</span>
             </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="coupons.html">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="user/coupons.html">
                 <span class="material-symbols-outlined">local_offer</span>
                 <span class="font-medium text-sm">Mã giảm giá</span>
             </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="orders.html">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="user/orders.html">
                 <span class="material-symbols-outlined">receipt_long</span>
                 <span class="font-medium text-sm">Đơn hàng</span>
             </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="favorite.html">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="user/favorite.html">
                 <span class="material-symbols-outlined">favorite</span>
                 <span class="font-medium text-sm">Yêu thích</span>
             </a>
-            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="settings.html">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-blue-300/70 hover:bg-blue-800/50 hover:text-white transition-all" href="user/settings.html">
                 <span class="material-symbols-outlined">settings</span>
                 <span class="font-medium text-sm">Cài đặt</span>
             </a>
@@ -250,7 +252,7 @@
             <p id="qrAmount" class="text-4xl font-black text-blue-800 italic"></p>
         </div>
 
-        <button onclick="window.location.href='../index.html'" class="w-full bg-blue-800 text-white font-black py-4 rounded-2xl hover:bg-blue-900 transition-all shadow-lg shadow-blue-900/20">
+        <button onclick="window.location.href='index.html'" class="w-full bg-blue-800 text-white font-black py-4 rounded-2xl hover:bg-blue-900 transition-all shadow-lg shadow-blue-900/20">
             XÁC NHẬN ĐÃ CHUYỂN
         </button>
     </div>
